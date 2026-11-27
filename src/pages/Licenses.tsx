@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, Box, Building2, Check, ChevronDown, Cpu, Recycle, RotateCcw, Users, X } from 'lucide-react'
+import { ArrowRight, Box, Building2, Check, ChevronDown, Cpu, Recycle, RotateCcw, X } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 
@@ -40,15 +40,6 @@ const types = [
     text: 'When a company no longer needs its perpetual licenses, they can be resold. In the EU, reselling perpetual software licenses is permitted when the original owner stops using them. We document the full chain of ownership for you.',
     good: ['Save up to 60%', 'Full ownership documentation', 'Same product, same rights'],
     watch: ['Availability varies by version'],
-  },
-  {
-    id: 'cal',
-    icon: Users,
-    name: 'CAL',
-    short: 'The right to access a server.',
-    text: 'Client Access Licenses (CALs) allow users or devices to connect to a server such as Windows Server, Remote Desktop Services, Exchange or SQL Server. You need them in addition to the server license.',
-    good: ['User CAL: one person, any device', 'Device CAL: one device, any user'],
-    watch: ['Must match or exceed the server version'],
   },
   {
     id: 'sub',
@@ -108,7 +99,7 @@ export default function Licenses() {
             Licensing, <span className="hl">explained simply.</span>
           </>
         }
-        text="Retail, OEM, Volume, CAL, used – what do they mean, and which one is right for you? Here is everything you need to buy with confidence."
+        text="Retail, OEM, Volume, used – what do they mean, and which one is right for you? Here is everything you need to buy with confidence."
       />
 
       {/* TYPE EXPLORER */}

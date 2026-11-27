@@ -14,7 +14,7 @@ const values = [
 const timeline = [
   ['The idea', 'Susen Software starts with a simple goal: make genuine software affordable.'],
   ['First customers', 'Small businesses and freelancers trust us with their first licenses.'],
-  ['Going B2B', 'We add server, CAL and volume licensing for growing companies.'],
+  ['Going B2B', 'We add server and volume licensing for growing companies.'],
   ['Today', 'Thousands of licenses delivered and a team that answers every request personally.'],
 ]
 

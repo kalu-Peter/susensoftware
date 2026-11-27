@@ -29,7 +29,6 @@ export default function Footer() {
           <Link to="/shop?cat=office">Microsoft Office</Link>
           <Link to="/shop?cat=windows">Windows</Link>
           <Link to="/shop?cat=server">Windows Server</Link>
-          <Link to="/shop?cat=cal">CALs</Link>
         </div>
         <div>
           <h4>Get in touch</h4>

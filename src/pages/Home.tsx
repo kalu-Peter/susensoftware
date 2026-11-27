@@ -8,8 +8,6 @@ import {
   Monitor,
   Server,
   ShieldCheck,
-  Database,
-  Users,
   Zap,
   Star,
   Search,
@@ -24,11 +22,6 @@ const marquee = [
   'Office 2024 Pro Plus',
   'Windows 11 Pro',
   'Windows Server 2025',
-  'SQL Server 2022',
-  'Exchange Server 2019',
-  'RDS User CAL',
-  'Visio 2024',
-  'Project 2024',
   'Windows 11 Enterprise',
 ]
 
@@ -36,8 +29,6 @@ const bento = [
   { cat: 'office', title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 to 2024.', icon: LayoutGrid, cls: 'bento__item--big' },
   { cat: 'windows', title: 'Windows', text: 'Home, Pro & Enterprise.', icon: Monitor, cls: 'bento__item--blue' },
   { cat: 'server', title: 'Windows Server', text: 'Standard & Datacenter cores.', icon: Server, cls: 'bento__item--dark' },
-  { cat: 'cal', title: 'CALs', text: 'User, device & RDS access.', icon: Users, cls: 'bento__item--teal' },
-  { cat: 'database', title: 'SQL & Exchange', text: 'Data and mail, on-premise.', icon: Database, cls: 'bento__item--light' },
 ]
 
 const steps = [
@@ -55,7 +46,7 @@ const perks = [
 
 const reviews = [
   { name: 'IT Manager', company: 'Logistics company', text: 'We licensed 40 workstations with Office 2024 in a single afternoon. Clear documents, no surprises.' },
-  { name: 'Managing Director', company: 'Accounting firm', text: 'Friendly advice on which CALs we actually needed. That alone saved us a lot of money.' },
+  { name: 'Managing Director', company: 'Accounting firm', text: 'Friendly advice on which licenses we actually needed. That alone saved us a lot of money.' },
   { name: 'Freelance Designer', company: 'Self-employed', text: 'Windows 11 Pro key arrived within minutes and activated on the first try.' },
 ]
 
@@ -90,22 +81,6 @@ export default function Home() {
               <Link to="/licenses" className="btn btn--ghost btn--lg">
                 How licensing works
               </Link>
-            </div>
-            <div className="hero__trust">
-              <div className="avatars" aria-hidden="true">
-                <span>S</span>
-                <span>M</span>
-                <span>K</span>
-                <span>+</span>
-              </div>
-              <div>
-                <div className="stars">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={14} fill="currentColor" />
-                  ))}
-                </div>
-                <small>Trusted by businesses and home users</small>
-              </div>
             </div>
           </div>
 
@@ -242,23 +217,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* STATS + PERKS */}
+      {/* PERKS */}
       <section className="section section--navy">
         <div className="grid-bg" aria-hidden="true" />
         <div className="container">
-          <div className="stats">
-            {[
-              ['5,000+', 'Licenses delivered'],
-              ['< 4h', 'Average delivery'],
-              ['60%', 'Average savings'],
-              ['4.9/5', 'Customer rating'],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <strong>{n}</strong>
-                <span>{l}</span>
-              </div>
-            ))}
-          </div>
           <div className="perks">
             {perks.map(({ icon: Icon, title, text }, i) => (
               <Reveal key={title} delay={i * 80} className="perk">
