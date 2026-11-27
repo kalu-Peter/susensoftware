@@ -12,6 +12,7 @@ export default function ProductCard({ product }: { product: Product }) {
           </span>
           {product.popular && <span className="tag tag--amber">Bestseller</span>}
           {product.offer && <span className="tag tag--orange">{product.offer}</span>}
+          {product.minQuantity && <span className="tag tag--amber">From {product.minQuantity} units</span>}
         </div>
         <h3>{product.name}</h3>
         <p className="ticket__edition">{product.edition}</p>

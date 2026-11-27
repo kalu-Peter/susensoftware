@@ -708,6 +708,64 @@ svg {
   transform: none;
 }
 
+/* ===== Used software ===== */
+.used {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.used__copy p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.used__copy .btn {
+  margin-top: 8px;
+}
+.used__list {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+.used__list h3 {
+  margin-bottom: 16px;
+}
+.used__list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.used__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--navy);
+  transition: border-color 0.2s, transform 0.2s var(--ease);
+}
+.used__list a:hover {
+  border-color: var(--orange);
+  transform: translateX(4px);
+}
+.used__list a svg {
+  flex-shrink: 0;
+  color: var(--orange);
+}
+.used__list strong {
+  display: block;
+  font-size: 0.98rem;
+}
+.used__list small {
+  color: var(--muted);
+}
+
 /* ===== Bento ===== */
 .bento {
   display: grid;
@@ -2264,6 +2322,7 @@ a.channel:hover {
   .quiz-wrap,
   .faq-wrap,
   .about-split,
+  .used,
   .explorer,
   .contact {
     grid-template-columns: 1fr;

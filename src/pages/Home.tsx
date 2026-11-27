@@ -16,19 +16,31 @@ import {
 } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import ProductCard from '../components/ProductCard'
-import { products } from '../data/products'
+import { getProduct, products } from '../data/products'
 
 const marquee = [
   'Office 2024 Pro Plus',
   'Windows 11 Pro',
   'Windows Server 2025',
+  'Server 2025 User CAL',
+  'RDS 2025 Device CAL',
+  'SQL Server 2025',
   'Windows 11 Enterprise',
+]
+
+// Current used-license highlights shown in the "Used software" section.
+const usedHighlights = [
+  { id: 'ws-2025-user-cal', note: 'from 500 units' },
+  { id: 'rds-2025-device-cal', note: 'from 500 units' },
+  { id: 'ws-2025-dc-2core', note: '2-Core, from 50 units' },
+  { id: 'sql-2025-std-2core', note: '2-Core, without Software Assurance' },
+  { id: 'sql-2025-std', note: 'without Software Assurance' },
 ]
 
 const bento = [
   { cat: 'office', title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 to 2024.', icon: LayoutGrid, cls: 'bento__item--big' },
   { cat: 'windows', title: 'Windows', text: 'Home, Pro & Enterprise.', icon: Monitor, cls: 'bento__item--blue' },
-  { cat: 'server', title: 'Windows Server', text: 'Standard & Datacenter cores.', icon: Server, cls: 'bento__item--dark' },
+  { cat: 'server', title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.', icon: Server, cls: 'bento__item--dark' },
 ]
 
 const steps = [
@@ -53,6 +65,7 @@ const reviews = [
 export default function Home() {
   const featured = products.filter((p) => p.popular)
   const deal = products.find((p) => p.id === 'office-2024-pro')!
+  const usedPicks = usedHighlights.map((h) => ({ ...h, product: getProduct(h.id)! }))
 
   return (
     <>
@@ -129,6 +142,40 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* USED SOFTWARE */}
+      <section className="section">
+        <div className="container used">
+          <Reveal className="used__copy">
+            <span className="eyebrow">Used software</span>
+            <h2>Looking for used software licenses?</h2>
+            <p>
+              Then you have come to the right place. Here you will find used software at affordable prices – for
+              example server licenses, CALs or Office licenses.
+            </p>
+            <p>We specialise in products from the world&rsquo;s leading software manufacturer, Microsoft.</p>
+            <Link to="/shop?cat=server" className="btn btn--primary">
+              See our current selection <ArrowRight size={16} />
+            </Link>
+          </Reveal>
+          <Reveal delay={120} className="used__list">
+            <h3>Currently available, for example:</h3>
+            <ul>
+              {usedPicks.map(({ id, note, product }) => (
+                <li key={id}>
+                  <Link to={`/contact?product=${id}`}>
+                    <span>
+                      <strong>{product.name}</strong>
+                      <small>{note}</small>
+                    </span>
+                    <ArrowRight size={18} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
 
       {/* BENTO CATEGORIES */}
       <section className="section">

@@ -15,13 +15,15 @@ export interface Product {
   popular?: boolean
   /** Short promo label, e.g. "Volume discount" – shown as an offer. */
   offer?: string
+  /** Minimum order quantity for bulk-only items. */
+  minQuantity?: number
   features: string[]
 }
 
 export const categories: { id: Category; label: string; blurb: string }[] = [
   { id: 'office', label: 'Microsoft Office', blurb: 'Word, Excel, Outlook & more' },
   { id: 'windows', label: 'Windows', blurb: 'Desktop operating systems' },
-  { id: 'server', label: 'Windows Server', blurb: 'Standard & Datacenter' },
+  { id: 'server', label: 'Server & CALs', blurb: 'Windows Server, SQL Server & CALs' },
 ]
 
 export const products: Product[] = [
@@ -139,6 +141,62 @@ export const products: Product[] = [
       'Remarketed Windows Server 2022 Standard licenses – a cost-effective way to license proven server infrastructure.',
     delivery: 'Within 4 hours',
     features: ['2 virtual machines', 'Transfer certificate', 'Perpetual license'],
+  },
+  {
+    id: 'ws-2025-dc-2core',
+    name: 'Windows Server 2025 Datacenter',
+    category: 'server',
+    edition: '2 Core',
+    license: 'Used / Remarketed',
+    description:
+      'Used Windows Server 2025 Datacenter 2-core licenses for large virtualised environments – available in bulk from 50 units.',
+    delivery: 'Within 4 hours',
+    minQuantity: 50,
+    features: ['Unlimited virtual machines', '2-core license pack', 'Transfer certificate'],
+  },
+  {
+    id: 'ws-2025-user-cal',
+    name: 'Windows Server 2025 User CAL',
+    category: 'server',
+    edition: '1 User',
+    license: 'Used / Remarketed',
+    description:
+      'Used Windows Server 2025 User CALs. Each one lets a named user access Windows Server from any number of devices. Available from 500 units.',
+    delivery: 'Within 4 hours',
+    minQuantity: 500,
+    features: ['Access for 1 named user', 'Any number of devices', 'Transfer certificate'],
+  },
+  {
+    id: 'rds-2025-device-cal',
+    name: 'RDS 2025 Device CAL',
+    category: 'server',
+    edition: '1 Device',
+    license: 'Used / Remarketed',
+    description:
+      'Used Remote Desktop Services 2025 Device CALs. Each one lets a single device connect to remote desktops and apps. Available from 500 units.',
+    delivery: 'Within 4 hours',
+    minQuantity: 500,
+    features: ['Remote desktop access', 'Access for 1 device', 'Transfer certificate'],
+  },
+  {
+    id: 'sql-2025-std-2core',
+    name: 'SQL Server 2025 Standard',
+    category: 'server',
+    edition: '2 Core · without Software Assurance',
+    license: 'Used / Remarketed',
+    description: 'Used SQL Server 2025 Standard, licensed per core (2-core pack), without Software Assurance.',
+    delivery: 'Within 4 hours',
+    features: ['Per-core licensing', 'Without Software Assurance', 'Transfer certificate'],
+  },
+  {
+    id: 'sql-2025-std',
+    name: 'SQL Server 2025 Standard',
+    category: 'server',
+    edition: 'Server · without Software Assurance',
+    license: 'Used / Remarketed',
+    description: 'Used SQL Server 2025 Standard server license, without Software Assurance.',
+    delivery: 'Within 4 hours',
+    features: ['Server license', 'Without Software Assurance', 'Transfer certificate'],
   },
 ]
 
