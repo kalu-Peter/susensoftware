@@ -9,7 +9,6 @@ import {
   Server,
   ShieldCheck,
   Zap,
-  Star,
   Search,
   Mail,
   Download,
@@ -54,12 +53,6 @@ const perks = [
   { icon: Zap, title: 'Fast delivery', text: 'Most orders are delivered by e-mail the same business day.' },
   { icon: Headset, title: 'Real support', text: 'Talk to experts who help with installation and activation.' },
   { icon: BadgeCheck, title: 'Fair prices', text: 'Save up to 60% compared to buying new retail licenses.' },
-]
-
-const reviews = [
-  { name: 'IT Manager', company: 'Logistics company', text: 'We licensed 40 workstations with Office 2024 in a single afternoon. Clear documents, no surprises.' },
-  { name: 'Managing Director', company: 'Accounting firm', text: 'Friendly advice on which licenses we actually needed. That alone saved us a lot of money.' },
-  { name: 'Freelance Designer', company: 'Self-employed', text: 'Windows 11 Pro key arrived within minutes and activated on the first try.' },
 ]
 
 export default function Home() {
@@ -274,32 +267,6 @@ export default function Home() {
                 <Icon size={26} />
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* REVIEWS */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Customer voices</span>
-            <h2>People like buying from us.</h2>
-          </Reveal>
-          <div className="reviews">
-            {reviews.map((r, i) => (
-              <Reveal key={r.name} delay={i * 90} className="review">
-                <div className="stars">
-                  {Array.from({ length: 5 }).map((_, k) => (
-                    <Star key={k} size={14} fill="currentColor" />
-                  ))}
-                </div>
-                <p>“{r.text}”</p>
-                <footer>
-                  <strong>{r.name}</strong>
-                  <span>{r.company}</span>
-                </footer>
               </Reveal>
             ))}
           </div>

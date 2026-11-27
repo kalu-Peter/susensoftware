@@ -280,11 +280,6 @@ svg {
 .chip--on span {
   color: rgba(255, 255, 255, 0.7);
 }
-.stars {
-  display: flex;
-  gap: 2px;
-  color: var(--amber);
-}
 
 /* ===== Logo ===== */
 .logo {
@@ -1247,41 +1242,6 @@ svg {
 .perk p {
   margin: 0;
   font-size: 0.92rem;
-}
-
-/* ===== Reviews ===== */
-.reviews {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-.review {
-  padding: 28px;
-  border-radius: var(--radius-lg);
-  background: var(--soft);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.review:nth-child(2) {
-  transform: translateY(24px);
-}
-.review:nth-child(2).reveal:not(.reveal--in) {
-  transform: translateY(48px);
-}
-.review p {
-  font-size: 1.02rem;
-  color: var(--ink);
-  margin: 0;
-  flex: 1;
-}
-.review footer strong {
-  display: block;
-  color: var(--navy-900);
-}
-.review footer span {
-  font-size: 0.85rem;
-  color: var(--muted);
 }
 
 /* ===== CTA band ===== */
@@ -2417,12 +2377,6 @@ a.channel:hover {
   }
   .offers {
     grid-template-columns: 1fr;
-  }
-  .reviews {
-    grid-template-columns: 1fr;
-  }
-  .review:nth-child(2) {
-    transform: none;
   }
   .timeline {
     grid-template-columns: 1fr 1fr;
