@@ -16,6 +16,8 @@ export interface Inquiry {
   quantity?: string
   message: string
   product?: Product
+  /** Language the visitor was using on the site. */
+  language?: string
 }
 
 export const inquiryConfigured = Boolean(ACCESS_KEY)
@@ -36,6 +38,7 @@ export async function sendInquiry(data: Inquiry): Promise<void> {
     Company: data.company || '–',
     Phone: data.phone || '–',
     Topic: data.topic,
+    ...(data.language && { Language: data.language }),
     ...(p && {
       Product: `${p.name} – ${p.edition}`,
       'License type': p.license,

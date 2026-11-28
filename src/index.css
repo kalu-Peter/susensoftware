@@ -424,7 +424,36 @@ svg {
 }
 .header__actions {
   display: flex;
+  align-items: center;
   gap: 6px;
+}
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+.lang-switch button {
+  min-width: 38px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--slate);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lang-switch button:hover {
+  color: var(--navy);
+}
+.lang-switch button.is-on {
+  background: var(--navy);
+  color: #fff;
 }
 .cart-btn,
 .burger {

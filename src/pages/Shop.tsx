@@ -3,12 +3,66 @@ import { Link, useSearchParams } from 'react-router'
 import { ArrowRight, Search, SlidersHorizontal, Tag, Zap } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import ProductCard from '../components/ProductCard'
-import { categories, products } from '../data/products'
+import { licenseLabel, useCatalog } from '../data/products'
 import type { Category } from '../data/products'
+import { useCopy } from '../i18n/lang'
 
 type Sort = 'popular' | 'az' | 'za'
 
+const copy = {
+  en: {
+    eyebrow: 'Shop & Offers',
+    title1: 'Original licenses, ',
+    title2: 'ready to activate.',
+    text: 'Find the software you need and send us an inquiry – we reply with a personal offer, usually the same day.',
+    searchPh: 'Search e.g. “Office 2024” or “Server”',
+    searchAria: 'Search products',
+    request: 'Request',
+    categories: 'Categories',
+    all: 'All products',
+    offersOnly: 'Offers only',
+    helpTitle: 'Can’t find your software?',
+    helpText: 'We source many more products. Just tell us what you need.',
+    helpCta: 'Send an inquiry',
+    count: (n: number): string => (n === 1 ? 'product' : 'products'),
+    in: 'in',
+    sortAria: 'Sort products',
+    sortPopular: 'Most popular',
+    sortAz: 'Name: A – Z',
+    sortZa: 'Name: Z – A',
+    empty: 'No products match your search.',
+    reset: 'Reset filters',
+    fineprint: 'Prices on request. Click the arrow on any product to send an inquiry.',
+  },
+  de: {
+    eyebrow: 'Shop & Angebote',
+    title1: 'Originallizenzen, ',
+    title2: 'bereit zur Aktivierung.',
+    text: 'Finden Sie die passende Software und senden Sie uns eine Anfrage – wir antworten mit einem persönlichen Angebot, meist noch am selben Tag.',
+    searchPh: 'Suche z. B. „Office 2024“ oder „Server“',
+    searchAria: 'Produkte durchsuchen',
+    request: 'Anfragen',
+    categories: 'Kategorien',
+    all: 'Alle Produkte',
+    offersOnly: 'Nur Angebote',
+    helpTitle: 'Ihre Software ist nicht dabei?',
+    helpText: 'Wir beschaffen viele weitere Produkte. Sagen Sie uns einfach, was Sie brauchen.',
+    helpCta: 'Anfrage senden',
+    count: (n: number): string => (n === 1 ? 'Produkt' : 'Produkte'),
+    in: 'in',
+    sortAria: 'Produkte sortieren',
+    sortPopular: 'Beliebteste',
+    sortAz: 'Name: A – Z',
+    sortZa: 'Name: Z – A',
+    empty: 'Keine Produkte entsprechen Ihrer Suche.',
+    reset: 'Filter zurücksetzen',
+    fineprint: 'Preise auf Anfrage. Klicken Sie bei einem Produkt auf den Pfeil, um eine Anfrage zu senden.',
+  },
+}
+
 export default function Shop() {
+  const c = useCopy(copy)
+  const { lang, products, categories } = useCatalog()
   const [params, setParams] = useSearchParams()
   const cat = (params.get('cat') as Category | null) ?? null
   const [query, setQuery] = useState('')
@@ -21,19 +75,22 @@ export default function Shop() {
       (p) =>
         (!cat || p.category === cat) &&
         (!offersOnly || p.offer) &&
-        (!q || `${p.name} ${p.edition} ${p.license} ${p.description}`.toLowerCase().includes(q)),
+        (!q ||
+          `${p.name} ${p.edition} ${p.license} ${licenseLabel(p.license, lang)} ${p.description}`
+            .toLowerCase()
+            .includes(q)),
     )
     if (sort === 'az') out.sort((a, b) => a.name.localeCompare(b.name))
     if (sort === 'za') out.sort((a, b) => b.name.localeCompare(a.name))
     if (sort === 'popular') out.sort((a, b) => Number(!!b.popular) - Number(!!a.popular))
     return out
-  }, [cat, query, sort, offersOnly])
+  }, [products, lang, cat, query, sort, offersOnly])
 
-  const setCat = (c: Category | null) => {
-    const next = new URLSearchParams(params)
-    if (c) next.set('cat', c)
-    else next.delete('cat')
-    setParams(next, { replace: true })
+  const setCat = (next: Category | null) => {
+    const p = new URLSearchParams(params)
+    if (next) p.set('cat', next)
+    else p.delete('cat')
+    setParams(p, { replace: true })
   }
 
   const offers = products.filter((p) => p.offer).slice(0, 3)
@@ -41,21 +98,22 @@ export default function Shop() {
   return (
     <>
       <PageHero
-        eyebrow="Shop & Offers"
+        eyebrow={c.eyebrow}
         title={
           <>
-            Original licenses, <span className="hl">ready to activate.</span>
+            {c.title1}
+            <span className="hl">{c.title2}</span>
           </>
         }
-        text="Find the software you need and send us an inquiry – we reply with a personal offer, usually the same day."
+        text={c.text}
       >
         <div className="search">
           <Search size={18} />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search e.g. “Office 2024” or “Server”"
-            aria-label="Search products"
+            placeholder={c.searchPh}
+            aria-label={c.searchAria}
           />
         </div>
       </PageHero>
@@ -73,7 +131,7 @@ export default function Shop() {
               <span>{p.edition}</span>
             </div>
             <Link to={`/contact?product=${p.id}`} className="btn btn--orange btn--sm">
-              Request
+              {c.request}
             </Link>
           </div>
         ))}
@@ -83,26 +141,26 @@ export default function Shop() {
         <div className="container shop">
           <aside className="shop__side">
             <h4>
-              <SlidersHorizontal size={16} /> Categories
+              <SlidersHorizontal size={16} /> {c.categories}
             </h4>
             <button className={`chip ${!cat ? 'chip--on' : ''}`} onClick={() => setCat(null)}>
-              All products <span>{products.length}</span>
+              {c.all} <span>{products.length}</span>
             </button>
-            {categories.map((c) => (
-              <button key={c.id} className={`chip ${cat === c.id ? 'chip--on' : ''}`} onClick={() => setCat(c.id)}>
-                {c.label} <span>{products.filter((p) => p.category === c.id).length}</span>
+            {categories.map((k) => (
+              <button key={k.id} className={`chip ${cat === k.id ? 'chip--on' : ''}`} onClick={() => setCat(k.id)}>
+                {k.label} <span>{products.filter((p) => p.category === k.id).length}</span>
               </button>
             ))}
             <label className="toggle">
               <input type="checkbox" checked={offersOnly} onChange={(e) => setOffersOnly(e.target.checked)} />
-              <span className="toggle__ui" /> Offers only
+              <span className="toggle__ui" /> {c.offersOnly}
             </label>
             <div className="side-help">
               <Zap size={18} />
-              <strong>Can’t find your software?</strong>
-              <p>We source many more products. Just tell us what you need.</p>
+              <strong>{c.helpTitle}</strong>
+              <p>{c.helpText}</p>
               <Link to="/contact?topic=software" className="link-arrow">
-                Send an inquiry <ArrowRight size={14} />
+                {c.helpCta} <ArrowRight size={14} />
               </Link>
             </div>
           </aside>
@@ -110,13 +168,18 @@ export default function Shop() {
           <div>
             <div className="shop__bar">
               <p>
-                <strong>{list.length}</strong> {list.length === 1 ? 'product' : 'products'}
-                {cat && <> in {categories.find((c) => c.id === cat)?.label}</>}
+                <strong>{list.length}</strong> {c.count(list.length)}
+                {cat && (
+                  <>
+                    {' '}
+                    {c.in} {categories.find((k) => k.id === cat)?.label}
+                  </>
+                )}
               </p>
-              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort products">
-                <option value="popular">Most popular</option>
-                <option value="az">Name: A – Z</option>
-                <option value="za">Name: Z – A</option>
+              <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={c.sortAria}>
+                <option value="popular">{c.sortPopular}</option>
+                <option value="az">{c.sortAz}</option>
+                <option value="za">{c.sortZa}</option>
               </select>
             </div>
             {list.length ? (
@@ -127,7 +190,7 @@ export default function Shop() {
               </div>
             ) : (
               <div className="empty">
-                <p>No products match your search.</p>
+                <p>{c.empty}</p>
                 <button
                   className="btn btn--primary"
                   onClick={() => {
@@ -136,11 +199,11 @@ export default function Shop() {
                     setCat(null)
                   }}
                 >
-                  Reset filters
+                  {c.reset}
                 </button>
               </div>
             )}
-            <p className="fineprint">Prices on request. Click the arrow on any product to send an inquiry.</p>
+            <p className="fineprint">{c.fineprint}</p>
           </div>
         </div>
       </section>

@@ -7,6 +7,7 @@ import Shop from './pages/Shop'
 import Licenses from './pages/Licenses'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import { useCopy } from './i18n/lang'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -17,11 +18,15 @@ function ScrollToTop() {
 }
 
 function NotFound() {
+  const c = useCopy({
+    en: { title: 'Page not found', back: 'Back to home' },
+    de: { title: 'Seite nicht gefunden', back: 'Zur Startseite' },
+  })
   return (
     <section className="section container empty" style={{ paddingTop: 180 }}>
-      <h1>Page not found</h1>
+      <h1>{c.title}</h1>
       <Link to="/" className="btn btn--primary">
-        Back to home
+        {c.back}
       </Link>
     </section>
   )

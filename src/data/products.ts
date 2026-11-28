@@ -1,5 +1,8 @@
 // Product catalogue. Prices are not shown – customers send an inquiry instead.
 
+import { useMemo } from 'react'
+import { useLang } from '../i18n/lang'
+import type { Lang } from '../i18n/lang'
 import office2024Std from '../assets/products/office-2024-standard.jpg'
 import office2024Pro from '../assets/products/office-2024-professional-plus.jpg'
 import excel2024 from '../assets/products/excel-2024.jpg'
@@ -264,3 +267,166 @@ export const products: Product[] = [
 ]
 
 export const getProduct = (id: string | null) => products.find((p) => p.id === id)
+
+// ===== Translations =====
+// Product names stay in English (they are Microsoft product names). Everything else is translated here.
+
+type ProductText = Pick<Product, 'description' | 'features'> & { edition?: string }
+
+const deText: Record<string, ProductText> = {
+  'office-2024-pro': {
+    description:
+      'Die komplette Office-Suite für Unternehmen: Word, Excel, PowerPoint, Outlook, Access und Publisher. Eine Dauerlizenz mit langfristigen Sicherheitsupdates – ganz ohne Abo.',
+    features: ['Word, Excel, PowerPoint, Outlook', 'Inklusive Access & Publisher', 'Dauerlizenz'],
+  },
+  'office-2024-std': {
+    description:
+      'Die wichtigsten Office-Apps für den Arbeitsalltag – Word, Excel, PowerPoint und Outlook – als Einmalkauf für einen PC.',
+    features: ['Word, Excel, PowerPoint, Outlook', 'Für 1 PC', 'Dauerlizenz'],
+  },
+  'office-2021-pro': {
+    description:
+      'Original gebrauchte Office 2021 Professional Plus Lizenzen mit vollständiger Eigentumsdokumentation – die komplette Suite deutlich günstiger als neu.',
+    features: ['Komplette Office-Suite', 'Revisionssichere Dokumentation', 'Dauerlizenz'],
+  },
+  'office-2019-std': {
+    description:
+      'Bewährtes Office 2019 Standard für Teams, die zuverlässige Kern-Apps brauchen. Geliefert mit Lizenz-Übertragungszertifikat.',
+    features: ['Word, Excel, PowerPoint, Outlook', 'Übertragungszertifikat', 'Dauerlizenz'],
+  },
+  'excel-2024': {
+    description:
+      'Microsoft Excel 2024 als Einzel-App – Tabellen, Diagramme und Datenanalyse als Einmalkauf, ohne den Rest der Office-Suite.',
+    features: ['Excel als Einzel-App', 'Für 1 PC', 'Dauerlizenz'],
+  },
+  'win-11-pro': {
+    description:
+      'Windows 11 Pro für Profis und kleine Unternehmen – mit BitLocker-Verschlüsselung, Hyper-V, Remotedesktop und Domänenbeitritt.',
+    features: ['BitLocker & Hyper-V', 'Domänenbeitritt', 'Unbegrenzte Aktivierung'],
+  },
+  'win-11-home': {
+    description: 'Die Windows 11 Edition für Zuhause und den privaten Gebrauch, in allen Sprachen erhältlich.',
+    features: ['Für Zuhause & privat', 'Alle Sprachen', 'Unbegrenzte Aktivierung'],
+  },
+  'win-11-ent': {
+    description:
+      'Eine stabile Langzeit-Edition von Windows 11 für kritische Systeme, Kiosk- und Industrie-PCs – Sicherheitsupdates ohne Funktionsänderungen.',
+    features: ['Long-Term Servicing', 'Enterprise-Sicherheit', 'Volumenaktivierung'],
+  },
+  'ws-2025-std': {
+    edition: '16 Kerne',
+    description:
+      'Der neueste Windows Server für physische oder gering virtualisierte Umgebungen. Deckt 16 Kerne ab und enthält Rechte für zwei virtuelle Maschinen.',
+    features: ['2 virtuelle Maschinen', '16-Kern-Lizenzpaket', 'Downgrade-Rechte'],
+  },
+  'ws-2025-dc': {
+    edition: '16 Kerne',
+    description:
+      'Für stark virtualisierte Rechenzentren und Cloud-Umgebungen: unbegrenzt viele virtuelle Maschinen, Storage Spaces Direct und Software-Defined Networking.',
+    features: ['Unbegrenzte virtuelle Maschinen', 'Storage Spaces Direct', 'Downgrade-Rechte'],
+  },
+  'ws-2022-std': {
+    edition: '16 Kerne',
+    description:
+      'Gebrauchte Windows Server 2022 Standard Lizenzen – eine kostengünstige Möglichkeit, bewährte Server-Infrastruktur zu lizenzieren.',
+    features: ['2 virtuelle Maschinen', 'Übertragungszertifikat', 'Dauerlizenz'],
+  },
+  'ws-2025-dc-2core': {
+    edition: '2 Kerne',
+    description:
+      'Gebrauchte Windows Server 2025 Datacenter 2-Kern-Lizenzen für große virtualisierte Umgebungen – in großen Mengen ab 50 Stück erhältlich.',
+    features: ['Unbegrenzte virtuelle Maschinen', '2-Kern-Lizenzpaket', 'Übertragungszertifikat'],
+  },
+  'ws-2025-user-cal': {
+    edition: '1 Benutzer',
+    description:
+      'Gebrauchte Windows Server 2025 User CALs. Jede CAL erlaubt einem namentlich bekannten Benutzer den Zugriff auf Windows Server von beliebig vielen Geräten. Erhältlich ab 500 Stück.',
+    features: ['Zugriff für 1 Benutzer', 'Beliebig viele Geräte', 'Übertragungszertifikat'],
+  },
+  'rds-2025-device-cal': {
+    edition: '1 Gerät',
+    description:
+      'Gebrauchte Remote Desktop Services 2025 Device CALs. Jede CAL erlaubt einem Gerät die Verbindung zu Remotedesktops und -Apps. Erhältlich ab 500 Stück.',
+    features: ['Remotedesktop-Zugriff', 'Zugriff für 1 Gerät', 'Übertragungszertifikat'],
+  },
+  'sql-2025-std-2core': {
+    edition: '2 Kerne · ohne Software Assurance',
+    description: 'Gebrauchter SQL Server 2025 Standard, pro Kern lizenziert (2-Kern-Paket), ohne Software Assurance.',
+    features: ['Lizenzierung pro Kern', 'Ohne Software Assurance', 'Übertragungszertifikat'],
+  },
+  'sql-2025-std': {
+    edition: 'Server · ohne Software Assurance',
+    description: 'Gebrauchte SQL Server 2025 Standard Serverlizenz, ohne Software Assurance.',
+    features: ['Serverlizenz', 'Ohne Software Assurance', 'Übertragungszertifikat'],
+  },
+  'ws-2022-dc': {
+    edition: '16 Kerne',
+    description:
+      'Gebrauchte Windows Server 2022 Datacenter Lizenzen für stark virtualisierte Umgebungen – unbegrenzt viele virtuelle Maschinen zu einem Bruchteil des Neupreises.',
+    features: ['Unbegrenzte virtuelle Maschinen', 'Übertragungszertifikat', 'Dauerlizenz'],
+  },
+  'sql-2022-std': {
+    description:
+      'Gebrauchte SQL Server 2022 Standard Serverlizenz – Microsofts bewährte Datenbankplattform für Geschäftsanwendungen und Reporting.',
+    features: ['Server- + CAL-Lizenzierung', 'Business Intelligence', 'Übertragungszertifikat'],
+  },
+  'sql-2022-std-device-cal': {
+    edition: '1 Gerät',
+    description:
+      'Gebrauchte SQL Server 2022 Standard Device CALs. Jede CAL erlaubt einem Gerät den Zugriff auf SQL Server 2022 – unabhängig davon, wie viele Personen es nutzen.',
+    features: ['Zugriff für 1 Gerät', 'Beliebig viele Benutzer', 'Übertragungszertifikat'],
+  },
+}
+
+const deOffer: Record<string, string> = {
+  'Volume discount': 'Mengenrabatt',
+  'Best value': 'Preis-Tipp',
+  'New release': 'Neuerscheinung',
+}
+
+const deDelivery: Record<string, string> = {
+  'Same-day delivery': 'Lieferung am selben Tag',
+  'Within 2 hours': 'Innerhalb von 2 Stunden',
+  'Within 4 hours': 'Innerhalb von 4 Stunden',
+}
+
+const deLicense: Record<LicenseKind, string> = {
+  Retail: 'Retail',
+  Volume: 'Volumen',
+  OEM: 'OEM',
+  'Used / Remarketed': 'Gebraucht',
+}
+
+const deCategories: Record<Category, { label: string; blurb: string }> = {
+  office: { label: 'Microsoft Office', blurb: 'Word, Excel, Outlook & mehr' },
+  windows: { label: 'Windows', blurb: 'Desktop-Betriebssysteme' },
+  server: { label: 'Server & CALs', blurb: 'Windows Server, SQL Server & CALs' },
+}
+
+/** Display label for a license kind. `product.license` itself stays in English for logic and admin e-mails. */
+export const licenseLabel = (kind: LicenseKind, lang: Lang) => (lang === 'de' ? deLicense[kind] : kind)
+
+export function localizeProduct(p: Product, lang: Lang): Product {
+  if (lang === 'en') return p
+  const t = deText[p.id]
+  return {
+    ...p,
+    ...(t && { description: t.description, features: t.features, edition: t.edition ?? p.edition }),
+    delivery: deDelivery[p.delivery] ?? p.delivery,
+    offer: p.offer && (deOffer[p.offer] ?? p.offer),
+  }
+}
+
+/** Products and categories in the current language. */
+export function useCatalog() {
+  const { lang } = useLang()
+  return useMemo(() => {
+    const list = products.map((p) => localizeProduct(p, lang))
+    return {
+      lang,
+      products: list,
+      categories: lang === 'en' ? categories : categories.map((c) => ({ ...c, ...deCategories[c.id] })),
+      getProduct: (id: string | null) => list.find((p) => p.id === id),
+    }
+  }, [lang])
+}

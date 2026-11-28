@@ -15,7 +15,8 @@ import {
 } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import ProductCard from '../components/ProductCard'
-import { getProduct, products } from '../data/products'
+import { useCatalog } from '../data/products'
+import { useCopy } from '../i18n/lang'
 import ws2022Dc from '../assets/products/windows-server-2022-datacenter.jpg'
 import sqlCal from '../assets/products/sql-server-2022-device-cal.jpg'
 import ws2025Std from '../assets/products/windows-server-2025-standard.jpg'
@@ -41,38 +42,137 @@ const usedShots = [
   { src: office2024Std, alt: 'Office 2024 Standard LTSC' },
 ]
 
-// Current used-license highlights shown in the "Used software" section.
-const usedHighlights = [
-  { id: 'ws-2025-user-cal', note: 'from 500 units' },
-  { id: 'rds-2025-device-cal', note: 'from 500 units' },
-  { id: 'ws-2025-dc-2core', note: '2-Core, from 50 units' },
-  { id: 'sql-2025-std-2core', note: '2-Core, without Software Assurance' },
-  { id: 'sql-2025-std', note: 'without Software Assurance' },
-]
+// Current used-license highlights shown in the "Used software" section (notes live in `copy`).
+const usedIds = ['ws-2025-user-cal', 'rds-2025-device-cal', 'ws-2025-dc-2core', 'sql-2025-std-2core', 'sql-2025-std']
 
 const bento = [
-  { cat: 'office', title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 to 2024.', icon: LayoutGrid, cls: 'bento__item--big', img: office2024Std },
-  { cat: 'windows', title: 'Windows', text: 'Home, Pro & Enterprise.', icon: Monitor, cls: 'bento__item--blue', img: win11Pro },
-  { cat: 'server', title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.', icon: Server, cls: 'bento__item--dark', img: ws2025Std },
+  { cat: 'office', icon: LayoutGrid, cls: 'bento__item--big', img: office2024Std },
+  { cat: 'windows', icon: Monitor, cls: 'bento__item--blue', img: win11Pro },
+  { cat: 'server', icon: Server, cls: 'bento__item--dark', img: ws2025Std },
 ]
 
-const steps = [
-  { icon: Search, title: 'Pick your software', text: 'Browse the shop and click “Request” on the product you need.' },
-  { icon: Mail, title: 'Get your personal offer', text: 'Send us a short inquiry – we reply with a price and all license details.' },
-  { icon: Download, title: 'Receive your key', text: 'Keys, download links and an activation guide land in your inbox – usually within hours.' },
-]
+const stepIcons = [Search, Mail, Download]
+const perkIcons = [ShieldCheck, Zap, Headset, BadgeCheck]
 
-const perks = [
-  { icon: ShieldCheck, title: '100% genuine', text: 'Every key is original and traceable, with documentation for audits.' },
-  { icon: Zap, title: 'Fast delivery', text: 'Most orders are delivered by e-mail the same business day.' },
-  { icon: Headset, title: 'Real support', text: 'Talk to experts who help with installation and activation.' },
-  { icon: BadgeCheck, title: 'Fair prices', text: 'Save up to 60% compared to buying new retail licenses.' },
-]
+const copy = {
+  en: {
+    heroEyebrow: 'Licenses delivered same day',
+    heroTitle1: 'Genuine software.',
+    heroTitle2: 'Smarter prices.',
+    heroText:
+      'Microsoft Office, Windows and Server licenses for teams of every size – original, audit-proof and in your inbox within hours.',
+    explore: 'Explore the shop',
+    howLicensing: 'How licensing works',
+    verified: 'Verified',
+    deliveredIn: 'Delivered in 4 min',
+    genuine: 'Genuine',
+    chipA: 'Instant e-mail delivery',
+    chipB: 'Audit-proof',
+    usedEyebrow: 'Used software',
+    usedTitle: 'Looking for used software licenses?',
+    usedText1:
+      'Then you have come to the right place. Here you will find used software at affordable prices including server licenses, CALs or Office licenses.',
+    usedText2: 'We specialise in products from the world’s leading software manufacturer, Microsoft.',
+    usedCta: 'See our current selection',
+    available: 'Currently available:',
+    usedNotes: ['from 500 units', 'from 500 units', '2-Core, from 50 units', '2-Core, without Software Assurance', 'without Software Assurance'],
+    offerEyebrow: 'What we offer',
+    offerTitle: 'Everything your business runs on.',
+    bento: [
+      { title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 to 2024.' },
+      { title: 'Windows', text: 'Home, Pro & Enterprise.' },
+      { title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.' },
+    ],
+    shop: 'Shop',
+    dealTag: 'Offer of the week',
+    dealText: (offer?: string) => `${offer} – ask for your personal price.`,
+    dealCta: 'Request an offer',
+    stepsEyebrow: 'How it works',
+    stepsTitle: 'From inquiry to key in three steps.',
+    stepsText: 'No complicated portals, no waiting weeks. We keep buying software simple.',
+    askExpert: 'Ask an expert',
+    steps: [
+      { title: 'Pick your software', text: 'Browse the shop and click “Request” on the product you need.' },
+      { title: 'Get your personal offer', text: 'Send us a short inquiry – we reply with a price and all license details.' },
+      { title: 'Receive your key', text: 'Keys, download links and an activation guide land in your inbox – usually within hours.' },
+    ],
+    bestEyebrow: 'Bestsellers',
+    bestTitle: 'Popular right now.',
+    seeAll: 'See all products',
+    perks: [
+      { title: '100% genuine', text: 'Every key is original and traceable, with documentation for audits.' },
+      { title: 'Fast delivery', text: 'Most orders are delivered by e-mail the same business day.' },
+      { title: 'Real support', text: 'Talk to experts who help with installation and activation.' },
+      { title: 'Fair prices', text: 'Save up to 60% compared to buying new retail licenses.' },
+    ],
+    ctaTitle: 'Not sure which license you need?',
+    ctaText: 'Tell us about your setup and get a free, no-obligation recommendation.',
+    ctaAdvice: 'Get free advice',
+    ctaGuide: 'Read the guide',
+  },
+  de: {
+    heroEyebrow: 'Lizenzen noch am selben Tag',
+    heroTitle1: 'Original-Software.',
+    heroTitle2: 'Clevere Preise.',
+    heroText:
+      'Microsoft Office-, Windows- und Server-Lizenzen für Teams jeder Größe – original, revisionssicher und innerhalb weniger Stunden in Ihrem Postfach.',
+    explore: 'Zum Shop',
+    howLicensing: 'So funktioniert Lizenzierung',
+    verified: 'Geprüft',
+    deliveredIn: 'Geliefert in 4 Min.',
+    genuine: 'Original',
+    chipA: 'Sofortige Lieferung per E-Mail',
+    chipB: 'Revisionssicher',
+    usedEyebrow: 'Gebrauchte Software',
+    usedTitle: 'Sie suchen gebrauchte Softwarelizenzen?',
+    usedText1:
+      'Dann sind Sie bei uns genau richtig. Hier finden Sie gebrauchte Software zu günstigen Preisen – darunter Serverlizenzen, CALs und Office-Lizenzen.',
+    usedText2: 'Wir haben uns auf Produkte des weltweit führenden Softwareherstellers Microsoft spezialisiert.',
+    usedCta: 'Aktuelles Angebot ansehen',
+    available: 'Aktuell verfügbar:',
+    usedNotes: ['ab 500 Stück', 'ab 500 Stück', '2 Kerne, ab 50 Stück', '2 Kerne, ohne Software Assurance', 'ohne Software Assurance'],
+    offerEyebrow: 'Unser Angebot',
+    offerTitle: 'Alles, womit Ihr Unternehmen arbeitet.',
+    bento: [
+      { title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 bis 2024.' },
+      { title: 'Windows', text: 'Home, Pro & Enterprise.' },
+      { title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.' },
+    ],
+    shop: 'Zum Shop',
+    dealTag: 'Angebot der Woche',
+    dealText: (offer?: string) => `${offer} – fragen Sie Ihren persönlichen Preis an.`,
+    dealCta: 'Angebot anfragen',
+    stepsEyebrow: 'So funktioniert’s',
+    stepsTitle: 'In drei Schritten von der Anfrage zum Key.',
+    stepsText: 'Keine komplizierten Portale, keine wochenlangen Wartezeiten. Bei uns ist Softwarekauf einfach.',
+    askExpert: 'Experten fragen',
+    steps: [
+      { title: 'Software auswählen', text: 'Stöbern Sie im Shop und klicken Sie beim gewünschten Produkt auf „Anfragen“.' },
+      { title: 'Persönliches Angebot erhalten', text: 'Senden Sie uns eine kurze Anfrage – wir antworten mit Preis und allen Lizenzdetails.' },
+      { title: 'Key erhalten', text: 'Keys, Download-Links und eine Aktivierungsanleitung kommen per E-Mail – meist innerhalb weniger Stunden.' },
+    ],
+    bestEyebrow: 'Bestseller',
+    bestTitle: 'Gerade besonders gefragt.',
+    seeAll: 'Alle Produkte ansehen',
+    perks: [
+      { title: '100 % original', text: 'Jeder Key ist original und nachvollziehbar – mit Dokumentation für Audits.' },
+      { title: 'Schnelle Lieferung', text: 'Die meisten Bestellungen liefern wir noch am selben Werktag per E-Mail.' },
+      { title: 'Echter Support', text: 'Sprechen Sie mit Experten, die bei Installation und Aktivierung helfen.' },
+      { title: 'Faire Preise', text: 'Sparen Sie bis zu 60 % gegenüber neuen Retail-Lizenzen.' },
+    ],
+    ctaTitle: 'Nicht sicher, welche Lizenz Sie brauchen?',
+    ctaText: 'Erzählen Sie uns von Ihrer IT-Umgebung und erhalten Sie eine kostenlose, unverbindliche Empfehlung.',
+    ctaAdvice: 'Kostenlose Beratung',
+    ctaGuide: 'Zum Ratgeber',
+  },
+}
 
 export default function Home() {
+  const c = useCopy(copy)
+  const { products, getProduct } = useCatalog()
   const featured = products.filter((p) => p.popular)
-  const deal = products.find((p) => p.id === 'office-2024-pro')!
-  const usedPicks = usedHighlights.map((h) => ({ ...h, product: getProduct(h.id)! }))
+  const deal = getProduct('office-2024-pro')!
+  const usedPicks = usedIds.map((id, i) => ({ id, note: c.usedNotes[i], product: getProduct(id)! }))
 
   return (
     <>
@@ -82,23 +182,20 @@ export default function Home() {
         <div className="container hero__inner">
           <div className="hero__copy">
             <span className="eyebrow eyebrow--light">
-              <span className="dot" /> Licenses delivered same day
+              <span className="dot" /> {c.heroEyebrow}
             </span>
             <h1>
-              Genuine software.
+              {c.heroTitle1}
               <br />
-              <span className="hl">Smarter prices.</span>
+              <span className="hl">{c.heroTitle2}</span>
             </h1>
-            <p>
-              Microsoft Office, Windows and Server licenses for teams of every size – original, audit-proof and in
-              your inbox within hours.
-            </p>
+            <p>{c.heroText}</p>
             <div className="hero__ctas">
               <Link to="/shop" className="btn btn--orange btn--lg">
-                Explore the shop <ArrowRight size={18} />
+                {c.explore} <ArrowRight size={18} />
               </Link>
               <Link to="/licenses" className="btn btn--ghost btn--lg">
-                How licensing works
+                {c.howLicensing}
               </Link>
             </div>
           </div>
@@ -118,7 +215,7 @@ export default function Home() {
               <div className="keycard__row">
                 <img className="keycard__img keycard__img--front" src={office2024Pro} alt="" />
                 <span className="pill pill--teal">
-                  <BadgeCheck size={13} /> Verified
+                  <BadgeCheck size={13} /> {c.verified}
                 </span>
               </div>
               <span className="keycard__label">Office 2024 Professional Plus</span>
@@ -126,15 +223,15 @@ export default function Home() {
                 7H2KQ-<i>•••••</i>-<i>•••••</i>-M9X4P
               </code>
               <div className="keycard__row keycard__meta">
-                <span>Delivered in 4 min</span>
-                <strong>Genuine</strong>
+                <span>{c.deliveredIn}</span>
+                <strong>{c.genuine}</strong>
               </div>
             </div>
             <div className="float-chip float-chip--a">
-              <Zap size={14} /> Instant e-mail delivery
+              <Zap size={14} /> {c.chipA}
             </div>
             <div className="float-chip float-chip--b">
-              <ShieldCheck size={14} /> Audit-proof
+              <ShieldCheck size={14} /> {c.chipB}
             </div>
           </div>
         </div>
@@ -155,15 +252,12 @@ export default function Home() {
       <section className="section">
         <div className="container used">
           <Reveal className="used__copy">
-            <span className="eyebrow">Used software</span>
-            <h2>Looking for used software licenses?</h2>
-            <p>
-              Then you have come to the right place. Here you will find used software at affordable prices including
-              server licenses, CALs or Office licenses.
-            </p>
-            <p>We specialise in products from the world&rsquo;s leading software manufacturer, Microsoft.</p>
+            <span className="eyebrow">{c.usedEyebrow}</span>
+            <h2>{c.usedTitle}</h2>
+            <p>{c.usedText1}</p>
+            <p>{c.usedText2}</p>
             <Link to="/shop?cat=server" className="btn btn--primary">
-              See our current selection <ArrowRight size={16} />
+              {c.usedCta} <ArrowRight size={16} />
             </Link>
           </Reveal>
           <Reveal delay={120} className="used__list">
@@ -172,7 +266,7 @@ export default function Home() {
                 <img key={s.alt} src={s.src} alt={s.alt} loading="lazy" />
               ))}
             </div>
-            <h3>Currently available:</h3>
+            <h3>{c.available}</h3>
             <ul>
               {usedPicks.map(({ id, note, product }) => (
                 <li key={id}>
@@ -194,11 +288,11 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <Reveal className="section-head">
-            <span className="eyebrow">What we offer</span>
-            <h2>Everything your business runs on.</h2>
+            <span className="eyebrow">{c.offerEyebrow}</span>
+            <h2>{c.offerTitle}</h2>
           </Reveal>
           <div className="bento">
-            {bento.map(({ cat, title, text, icon: Icon, cls, img }, i) => (
+            {bento.map(({ cat, icon: Icon, cls, img }, i) => (
               <Reveal key={cat} delay={i * 70} className={`bento__item ${cls}`}>
                 <Link to={`/shop?cat=${cat}`}>
                   {img ? (
@@ -210,10 +304,10 @@ export default function Home() {
                       <Icon size={24} />
                     </span>
                   )}
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <h3>{c.bento[i].title}</h3>
+                  <p>{c.bento[i].text}</p>
                   <span className="bento__go">
-                    Shop <ArrowRight size={16} />
+                    {c.shop} <ArrowRight size={16} />
                   </span>
                 </Link>
               </Reveal>
@@ -225,11 +319,11 @@ export default function Home() {
                     <img src={deal.image} alt="" loading="lazy" />
                   </span>
                 )}
-                <span className="tag tag--amber">Offer of the week</span>
+                <span className="tag tag--amber">{c.dealTag}</span>
                 <h3>{deal.name}</h3>
-                <p>{deal.offer} – ask for your personal price.</p>
+                <p>{c.dealText(deal.offer)}</p>
                 <span className="bento__go">
-                  Request an offer <ArrowRight size={16} />
+                  {c.dealCta} <ArrowRight size={16} />
                 </span>
               </Link>
             </Reveal>
@@ -241,27 +335,30 @@ export default function Home() {
       <section className="section section--tint">
         <div className="container steps">
           <Reveal className="steps__intro">
-            <span className="eyebrow">How it works</span>
-            <h2>From inquiry to key in three steps.</h2>
-            <p>No complicated portals, no waiting weeks. We keep buying software simple.</p>
+            <span className="eyebrow">{c.stepsEyebrow}</span>
+            <h2>{c.stepsTitle}</h2>
+            <p>{c.stepsText}</p>
             <Link to="/contact" className="btn btn--primary">
-              Ask an expert
+              {c.askExpert}
             </Link>
           </Reveal>
           <ol className="steps__list">
-            {steps.map(({ icon: Icon, title, text }, i) => (
-              <Reveal key={title} delay={i * 100}>
-                <li className="step">
-                  <span className="step__num">0{i + 1}</span>
-                  <div>
-                    <h3>
-                      <Icon size={18} /> {title}
-                    </h3>
-                    <p>{text}</p>
-                  </div>
-                </li>
-              </Reveal>
-            ))}
+            {c.steps.map(({ title, text }, i) => {
+              const Icon = stepIcons[i]
+              return (
+                <Reveal key={i} delay={i * 100}>
+                  <li className="step">
+                    <span className="step__num">0{i + 1}</span>
+                    <div>
+                      <h3>
+                        <Icon size={18} /> {title}
+                      </h3>
+                      <p>{text}</p>
+                    </div>
+                  </li>
+                </Reveal>
+              )
+            })}
           </ol>
         </div>
       </section>
@@ -271,11 +368,11 @@ export default function Home() {
         <div className="container">
           <Reveal className="section-head section-head--row">
             <div>
-              <span className="eyebrow">Bestsellers</span>
-              <h2>Popular right now.</h2>
+              <span className="eyebrow">{c.bestEyebrow}</span>
+              <h2>{c.bestTitle}</h2>
             </div>
             <Link to="/shop" className="link-arrow">
-              See all products <ArrowRight size={16} />
+              {c.seeAll} <ArrowRight size={16} />
             </Link>
           </Reveal>
           <div className="product-grid">
@@ -293,13 +390,16 @@ export default function Home() {
         <div className="grid-bg" aria-hidden="true" />
         <div className="container">
           <div className="perks">
-            {perks.map(({ icon: Icon, title, text }, i) => (
-              <Reveal key={title} delay={i * 80} className="perk">
-                <Icon size={26} />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </Reveal>
-            ))}
+            {c.perks.map(({ title, text }, i) => {
+              const Icon = perkIcons[i]
+              return (
+                <Reveal key={i} delay={i * 80} className="perk">
+                  <Icon size={26} />
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </Reveal>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -308,15 +408,15 @@ export default function Home() {
       <section className="container">
         <Reveal className="cta-band">
           <div>
-            <h2>Not sure which license you need?</h2>
-            <p>Tell us about your setup and get a free, no-obligation recommendation.</p>
+            <h2>{c.ctaTitle}</h2>
+            <p>{c.ctaText}</p>
           </div>
           <div className="cta-band__actions">
             <Link to="/contact" className="btn btn--white btn--lg">
-              Get free advice
+              {c.ctaAdvice}
             </Link>
             <Link to="/licenses" className="btn btn--ghost btn--lg">
-              Read the guide
+              {c.ctaGuide}
             </Link>
           </div>
         </Reveal>
