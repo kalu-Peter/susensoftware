@@ -3,9 +3,9 @@
   --navy: #18181b; /* Carbon Graphite — primary brand */
   --navy-700: #3f3f46;
   --navy-900: #18181b;
-  --sky: #a78bfa; /* light violet for highlights on dark */
-  --orange: #7c3aed; /* Violet — primary / CTA */
-  --orange-600: #6d28d9;
+  --sky: #aab2f7; /* light periwinkle for highlights on dark */
+  --orange: #5e66d6; /* Periwinkle — primary / CTA */
+  --orange-600: #4c55b8;
   --teal: #63a99e;
   --amber: #e5ad10;
   --ink: #27272a; /* Deep Zinc — body text */
@@ -138,7 +138,7 @@ svg {
 .btn--orange {
   background: var(--orange);
   color: #fff;
-  box-shadow: 0 10px 24px -10px rgba(124, 58, 237, 0.7);
+  box-shadow: 0 10px 24px -10px rgba(94, 102, 214, 0.7);
 }
 .btn--orange:hover {
   background: var(--orange-600);
@@ -239,7 +239,7 @@ svg {
   color: #3f8378;
 }
 .tag--blue {
-  background: rgba(124, 58, 237, 0.09);
+  background: rgba(94, 102, 214, 0.09);
   color: var(--navy);
 }
 .tag--amber {
@@ -348,11 +348,11 @@ svg {
 }
 .nav__link:hover {
   color: var(--navy);
-  background: rgba(124, 58, 237, 0.06);
+  background: rgba(94, 102, 214, 0.06);
 }
 .nav__link.active {
   color: var(--orange-600);
-  background: rgba(124, 58, 237, 0.09);
+  background: rgba(94, 102, 214, 0.09);
 }
 .nav__cta {
   margin-left: 8px;
@@ -419,7 +419,7 @@ svg {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: rgba(124, 58, 237, 0.08);
+  background: rgba(94, 102, 214, 0.08);
   color: var(--navy);
 }
 .header__actions {
@@ -495,7 +495,7 @@ svg {
   right: -120px;
   top: 40px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.45), transparent 65%);
+  background: radial-gradient(circle, rgba(170, 178, 247, 0.45), transparent 65%);
   filter: blur(20px);
 }
 .hero__inner {
@@ -909,7 +909,7 @@ svg {
   width: 320px;
   height: 320px;
   border-radius: 50%;
-  border: 50px solid rgba(167, 139, 250, 0.18);
+  border: 50px solid rgba(170, 178, 247, 0.18);
 }
 .bento__item--big h3 {
   color: #fff;
@@ -947,7 +947,7 @@ svg {
   grid-column: span 2;
 }
 .bento__item--deal > a {
-  background: linear-gradient(120deg, #7c3aed, #a78bfa);
+  background: linear-gradient(120deg, #5e66d6, #aab2f7);
   border: 0;
   justify-content: space-between;
 }
@@ -1224,7 +1224,7 @@ svg {
 .field select:focus {
   outline: 0;
   border-color: var(--navy);
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+  box-shadow: 0 0 0 4px rgba(94, 102, 214, 0.12);
 }
 .inquiry__card {
   position: relative;
@@ -1295,7 +1295,7 @@ svg {
   margin: 0;
   padding: 12px 16px;
   border-radius: 12px;
-  background: rgba(124, 58, 237, 0.1);
+  background: rgba(94, 102, 214, 0.1);
   color: var(--orange-600);
   font-size: 0.9rem;
   font-weight: 500;
@@ -1499,7 +1499,7 @@ svg {
   width: 54px;
   height: 54px;
   border-radius: 16px;
-  background: rgba(124, 58, 237, 0.12);
+  background: rgba(94, 102, 214, 0.12);
   color: var(--orange) !important;
   font-weight: 800 !important;
 }
@@ -1991,7 +1991,7 @@ svg {
   height: 48px;
   border-radius: 14px;
   margin-bottom: 18px;
-  background: rgba(124, 58, 237, 0.12);
+  background: rgba(94, 102, 214, 0.12);
   color: var(--orange);
 }
 .value p {
@@ -2169,7 +2169,7 @@ a.channel:hover {
   outline: 0;
   border-color: var(--navy);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+  box-shadow: 0 0 0 4px rgba(94, 102, 214, 0.12);
 }
 .check {
   display: flex;

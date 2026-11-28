@@ -158,8 +158,8 @@ export default function Home() {
             <span className="eyebrow">Used software</span>
             <h2>Looking for used software licenses?</h2>
             <p>
-              Then you have come to the right place. Here you will find used software at affordable prices – for
-              example server licenses, CALs or Office licenses.
+              Then you have come to the right place. Here you will find used software at affordable prices including
+              server licenses, CALs or Office licenses.
             </p>
             <p>We specialise in products from the world&rsquo;s leading software manufacturer, Microsoft.</p>
             <Link to="/shop?cat=server" className="btn btn--primary">
@@ -172,7 +172,7 @@ export default function Home() {
                 <img key={s.alt} src={s.src} alt={s.alt} loading="lazy" />
               ))}
             </div>
-            <h3>Currently available, for example:</h3>
+            <h3>Currently available:</h3>
             <ul>
               {usedPicks.map(({ id, note, product }) => (
                 <li key={id}>
