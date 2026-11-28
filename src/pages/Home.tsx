@@ -78,7 +78,6 @@ export default function Home() {
     <>
       {/* HERO */}
       <section className="hero">
-        <div className="grid-bg" aria-hidden="true" />
         <div className="hero__glow" aria-hidden="true" />
         <div className="container hero__inner">
           <div className="hero__copy">
