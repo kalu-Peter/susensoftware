@@ -5,6 +5,11 @@ import type { Product } from '../data/products'
 export default function ProductCard({ product }: { product: Product }) {
   return (
     <article className="ticket">
+      {product.image && (
+        <div className="ticket__media">
+          <img src={product.image} alt={product.name} loading="lazy" />
+        </div>
+      )}
       <div className="ticket__top">
         <div className="ticket__tags">
           <span className={`tag tag--${product.license === 'Used / Remarketed' ? 'teal' : 'blue'}`}>

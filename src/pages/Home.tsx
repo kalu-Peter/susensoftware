@@ -16,6 +16,11 @@ import {
 import Reveal from '../components/Reveal'
 import ProductCard from '../components/ProductCard'
 import { getProduct, products } from '../data/products'
+import ws2022Dc from '../assets/products/windows-server-2022-datacenter.jpg'
+import sqlCal from '../assets/products/sql-server-2022-device-cal.jpg'
+import ws2025Std from '../assets/products/windows-server-2025-standard.jpg'
+import office2024Std from '../assets/products/office-2024-standard.jpg'
+import win11Pro from '../assets/products/windows-11-pro.jpg'
 
 const marquee = [
   'Office 2024 Pro Plus',
@@ -25,6 +30,14 @@ const marquee = [
   'RDS 2025 Device CAL',
   'SQL Server 2025',
   'Windows 11 Enterprise',
+]
+
+// Box shots shown above the used-license list (decorative examples of what we carry).
+const usedShots = [
+  { src: ws2025Std, alt: 'Windows Server 2025 Standard' },
+  { src: sqlCal, alt: 'SQL Server 2022 Standard Device CAL' },
+  { src: ws2022Dc, alt: 'Windows Server 2022 Datacenter' },
+  { src: office2024Std, alt: 'Office 2024 Standard LTSC' },
 ]
 
 // Current used-license highlights shown in the "Used software" section.
@@ -37,9 +50,9 @@ const usedHighlights = [
 ]
 
 const bento = [
-  { cat: 'office', title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 to 2024.', icon: LayoutGrid, cls: 'bento__item--big' },
-  { cat: 'windows', title: 'Windows', text: 'Home, Pro & Enterprise.', icon: Monitor, cls: 'bento__item--blue' },
-  { cat: 'server', title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.', icon: Server, cls: 'bento__item--dark' },
+  { cat: 'office', title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 to 2024.', icon: LayoutGrid, cls: 'bento__item--big', img: office2024Std },
+  { cat: 'windows', title: 'Windows', text: 'Home, Pro & Enterprise.', icon: Monitor, cls: 'bento__item--blue', img: win11Pro },
+  { cat: 'server', title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.', icon: Server, cls: 'bento__item--dark', img: ws2025Std },
 ]
 
 const steps = [
@@ -152,6 +165,11 @@ export default function Home() {
             </Link>
           </Reveal>
           <Reveal delay={120} className="used__list">
+            <div className="used__shots">
+              {usedShots.map((s) => (
+                <img key={s.alt} src={s.src} alt={s.alt} loading="lazy" />
+              ))}
+            </div>
             <h3>Currently available, for example:</h3>
             <ul>
               {usedPicks.map(({ id, note, product }) => (
@@ -178,12 +196,18 @@ export default function Home() {
             <h2>Everything your business runs on.</h2>
           </Reveal>
           <div className="bento">
-            {bento.map(({ cat, title, text, icon: Icon, cls }, i) => (
+            {bento.map(({ cat, title, text, icon: Icon, cls, img }, i) => (
               <Reveal key={cat} delay={i * 70} className={`bento__item ${cls}`}>
                 <Link to={`/shop?cat=${cat}`}>
-                  <span className="bento__icon">
-                    <Icon size={24} />
-                  </span>
+                  {img ? (
+                    <span className="bento__img">
+                      <img src={img} alt="" loading="lazy" />
+                    </span>
+                  ) : (
+                    <span className="bento__icon">
+                      <Icon size={24} />
+                    </span>
+                  )}
                   <h3>{title}</h3>
                   <p>{text}</p>
                   <span className="bento__go">
@@ -194,6 +218,11 @@ export default function Home() {
             ))}
             <Reveal delay={350} className="bento__item bento__item--deal">
               <Link to={`/contact?product=${deal.id}`}>
+                {deal.image && (
+                  <span className="bento__img">
+                    <img src={deal.image} alt="" loading="lazy" />
+                  </span>
+                )}
                 <span className="tag tag--amber">Offer of the week</span>
                 <h3>{deal.name}</h3>
                 <p>{deal.offer} – ask for your personal price.</p>

@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { ArrowRight, Box, Building2, Check, ChevronDown, Cpu, Recycle, RotateCcw, X } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
+import openLicense from '../assets/products/microsoft-open-license.jpg'
 
 const types = [
   {
@@ -27,6 +28,7 @@ const types = [
     id: 'volume',
     icon: Building2,
     name: 'Volume / LTSC',
+    logo: openLicense,
     short: 'Built for businesses with many seats.',
     text: 'Volume licenses let organisations deploy the same product on many devices with central activation (MAK or KMS). LTSC editions receive security updates for years without feature changes.',
     good: ['Central deployment & activation', 'Long-term stable editions', 'Downgrade rights'],
@@ -128,7 +130,11 @@ export default function Licenses() {
               ))}
             </div>
             <div className="explorer__panel" key={current.id}>
-              <current.icon size={40} className="explorer__big-icon" />
+              {"logo" in current && current.logo ? (
+                <img src={current.logo} alt="Microsoft Open License" className="explorer__logo" />
+              ) : (
+                <current.icon size={40} className="explorer__big-icon" />
+              )}
               <h3>{current.name}</h3>
               <p>{current.text}</p>
               <div className="explorer__cols">

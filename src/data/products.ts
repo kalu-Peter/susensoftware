@@ -1,5 +1,14 @@
 // Product catalogue. Prices are not shown – customers send an inquiry instead.
 
+import office2024Std from '../assets/products/office-2024-standard.jpg'
+import office2024Pro from '../assets/products/office-2024-professional-plus.jpg'
+import excel2024 from '../assets/products/excel-2024.jpg'
+import win11Pro from '../assets/products/windows-11-pro.jpg'
+import ws2025Std from '../assets/products/windows-server-2025-standard.jpg'
+import ws2022Dc from '../assets/products/windows-server-2022-datacenter.jpg'
+import sql2022 from '../assets/products/sql-server-2022.jpg'
+import sql2022DeviceCal from '../assets/products/sql-server-2022-device-cal.jpg'
+
 export type Category = 'office' | 'windows' | 'server'
 
 export type LicenseKind = 'Retail' | 'Volume' | 'OEM' | 'Used / Remarketed'
@@ -17,6 +26,8 @@ export interface Product {
   offer?: string
   /** Minimum order quantity for bulk-only items. */
   minQuantity?: number
+  /** Product box shot, only when it shows exactly this product. */
+  image?: string
   features: string[]
 }
 
@@ -29,6 +40,7 @@ export const categories: { id: Category; label: string; blurb: string }[] = [
 export const products: Product[] = [
   {
     id: 'office-2024-pro',
+    image: office2024Pro,
     name: 'Office 2024 Professional Plus',
     category: 'office',
     edition: 'LTSC',
@@ -42,6 +54,7 @@ export const products: Product[] = [
   },
   {
     id: 'office-2024-std',
+    image: office2024Std,
     name: 'Office 2024 Standard',
     category: 'office',
     edition: 'LTSC',
@@ -75,7 +88,20 @@ export const products: Product[] = [
     features: ['Word, Excel, PowerPoint, Outlook', 'Transfer certificate', 'Perpetual license'],
   },
   {
+    id: 'excel-2024',
+    image: excel2024,
+    name: 'Excel 2024',
+    category: 'office',
+    edition: 'LTSC',
+    license: 'Volume',
+    description:
+      'Microsoft Excel 2024 as a standalone app – spreadsheets, charts and data analysis as a one-time purchase, without the rest of the Office suite.',
+    delivery: 'Same-day delivery',
+    features: ['Standalone Excel app', 'For 1 PC', 'Perpetual license'],
+  },
+  {
     id: 'win-11-pro',
+    image: win11Pro,
     name: 'Windows 11 Pro',
     category: 'windows',
     edition: '64-bit',
@@ -109,6 +135,7 @@ export const products: Product[] = [
   },
   {
     id: 'ws-2025-std',
+    image: ws2025Std,
     name: 'Windows Server 2025 Standard',
     category: 'server',
     edition: '16 Core',
@@ -197,6 +224,42 @@ export const products: Product[] = [
     description: 'Used SQL Server 2025 Standard server license, without Software Assurance.',
     delivery: 'Within 4 hours',
     features: ['Server license', 'Without Software Assurance', 'Transfer certificate'],
+  },
+  {
+    id: 'ws-2022-dc',
+    image: ws2022Dc,
+    name: 'Windows Server 2022 Datacenter',
+    category: 'server',
+    edition: '16 Core',
+    license: 'Used / Remarketed',
+    description:
+      'Remarketed Windows Server 2022 Datacenter licenses for highly virtualised environments – unlimited virtual machines at a fraction of the new price.',
+    delivery: 'Within 4 hours',
+    features: ['Unlimited virtual machines', 'Transfer certificate', 'Perpetual license'],
+  },
+  {
+    id: 'sql-2022-std',
+    image: sql2022,
+    name: 'SQL Server 2022 Standard',
+    category: 'server',
+    edition: 'Server',
+    license: 'Used / Remarketed',
+    description:
+      'Used SQL Server 2022 Standard server license – Microsoft’s proven database platform for business applications and reporting.',
+    delivery: 'Within 4 hours',
+    features: ['Server + CAL licensing', 'Business intelligence', 'Transfer certificate'],
+  },
+  {
+    id: 'sql-2022-std-device-cal',
+    image: sql2022DeviceCal,
+    name: 'SQL Server 2022 Standard Device CAL',
+    category: 'server',
+    edition: '1 Device',
+    license: 'Used / Remarketed',
+    description:
+      'Used SQL Server 2022 Standard Device CALs. Each one lets a single device access SQL Server 2022, regardless of how many people use it.',
+    delivery: 'Within 4 hours',
+    features: ['Access for 1 device', 'Any number of users', 'Transfer certificate'],
   },
 ]
 
