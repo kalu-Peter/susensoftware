@@ -553,6 +553,20 @@ svg {
   font-weight: 700;
   font-size: 1rem;
 }
+.keycard__img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+.keycard__img--front {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line);
+}
 .keycard__row {
   display: flex;
   align-items: center;

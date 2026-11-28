@@ -21,6 +21,7 @@ import sqlCal from '../assets/products/sql-server-2022-device-cal.jpg'
 import ws2025Std from '../assets/products/windows-server-2025-standard.jpg'
 import office2024Std from '../assets/products/office-2024-standard.jpg'
 import win11Pro from '../assets/products/windows-11-pro.jpg'
+import office2024Pro from '../assets/products/office-2024-professional-plus.jpg'
 
 const marquee = [
   'Office 2024 Pro Plus',
@@ -105,16 +106,18 @@ export default function Home() {
 
           <div className="hero__visual" aria-hidden="true">
             <div className="keycard keycard--back">
+              <img className="keycard__img" src={ws2025Std} alt="" />
               <span className="keycard__label">Windows Server 2025</span>
               <code>XXXXX-XXXXX-XXXXX</code>
             </div>
             <div className="keycard keycard--mid">
+              <img className="keycard__img" src={win11Pro} alt="" />
               <span className="keycard__label">Windows 11 Pro</span>
               <code>XXXXX-XXXXX-XXXXX</code>
             </div>
             <div className="keycard keycard--front">
               <div className="keycard__row">
-                <KeyRound size={22} />
+                <img className="keycard__img keycard__img--front" src={office2024Pro} alt="" />
                 <span className="pill pill--teal">
                   <BadgeCheck size={13} /> Verified
                 </span>
