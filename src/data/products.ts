@@ -110,20 +110,10 @@ export const products: Product[] = [
     edition: '64-bit',
     license: 'Retail',
     description:
-      'Windows 11 Pro for professionals and small businesses, with BitLocker encryption, Hyper-V, Remote Desktop and domain join.',
+      'Windows 11 Pro for business workstations, with BitLocker encryption, Hyper-V, Remote Desktop and domain join.',
     delivery: 'Same-day delivery',
     popular: true,
     features: ['BitLocker & Hyper-V', 'Domain join', 'Lifetime activation'],
-  },
-  {
-    id: 'win-11-home',
-    name: 'Windows 11 Home',
-    category: 'windows',
-    edition: '64-bit',
-    license: 'Retail',
-    description: 'The everyday Windows 11 edition for home and personal use, available in all languages.',
-    delivery: 'Same-day delivery',
-    features: ['For home & personal use', 'All languages', 'Lifetime activation'],
   },
   {
     id: 'win-11-ent',
@@ -301,12 +291,8 @@ const deText: Record<string, ProductText> = {
   },
   'win-11-pro': {
     description:
-      'Windows 11 Pro für Profis und kleine Unternehmen – mit BitLocker-Verschlüsselung, Hyper-V, Remotedesktop und Domänenbeitritt.',
+      'Windows 11 Pro für Arbeitsplätze im Unternehmen – mit BitLocker-Verschlüsselung, Hyper-V, Remotedesktop und Domänenbeitritt.',
     features: ['BitLocker & Hyper-V', 'Domänenbeitritt', 'Unbegrenzte Aktivierung'],
-  },
-  'win-11-home': {
-    description: 'Die Windows 11 Edition für Zuhause und den privaten Gebrauch, in allen Sprachen erhältlich.',
-    features: ['Für Zuhause & privat', 'Alle Sprachen', 'Unbegrenzte Aktivierung'],
   },
   'win-11-ent': {
     description:

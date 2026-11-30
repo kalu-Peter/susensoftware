@@ -60,7 +60,7 @@ const copy = {
     heroTitle1: 'Genuine software.',
     heroTitle2: 'Smarter prices.',
     heroText:
-      'Microsoft Office, Windows and Server licenses for teams of every size – original, audit-proof and in your inbox within hours.',
+      'License packages for companies and public-sector organisations with more than 200 licenses – Microsoft Office, Windows and Server, genuine and audit-proof. Trading used software since 2008.',
     explore: 'Explore the shop',
     howLicensing: 'How licensing works',
     verified: 'Verified',
@@ -72,7 +72,8 @@ const copy = {
     usedTitle: 'Looking for used software licenses?',
     usedText1:
       'Then you have come to the right place. Here you will find used software at affordable prices including server licenses, CALs or Office licenses.',
-    usedText2: 'We specialise in products from the world’s leading software manufacturer, Microsoft.',
+    usedText2:
+      'We specialise in Microsoft license packages for larger companies and government organisations with more than 200 licenses.',
     usedCta: 'See our current selection',
     available: 'Currently available:',
     usedNotes: ['from 500 units', 'from 500 units', '2-Core, from 50 units', '2-Core, without Software Assurance', 'without Software Assurance'],
@@ -80,7 +81,7 @@ const copy = {
     offerTitle: 'Everything your business runs on.',
     bento: [
       { title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 to 2024.' },
-      { title: 'Windows', text: 'Home, Pro & Enterprise.' },
+      { title: 'Windows', text: 'Pro & Enterprise.' },
       { title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.' },
     ],
     shop: 'Shop',
@@ -115,7 +116,7 @@ const copy = {
     heroTitle1: 'Original-Software.',
     heroTitle2: 'Clevere Preise.',
     heroText:
-      'Microsoft Office-, Windows- und Server-Lizenzen für Teams jeder Größe – original, revisionssicher und innerhalb weniger Stunden in Ihrem Postfach.',
+      'Lizenzpakete für Unternehmen und öffentliche Einrichtungen mit mehr als 200 Lizenzen – Microsoft Office, Windows und Server, original und revisionssicher. Handel mit gebrauchter Software seit 2008.',
     explore: 'Zum Shop',
     howLicensing: 'So funktioniert Lizenzierung',
     verified: 'Geprüft',
@@ -127,7 +128,8 @@ const copy = {
     usedTitle: 'Sie suchen gebrauchte Softwarelizenzen?',
     usedText1:
       'Dann sind Sie bei uns genau richtig. Hier finden Sie gebrauchte Software zu günstigen Preisen – darunter Serverlizenzen, CALs und Office-Lizenzen.',
-    usedText2: 'Wir haben uns auf Produkte des weltweit führenden Softwareherstellers Microsoft spezialisiert.',
+    usedText2:
+      'Wir haben uns auf Microsoft-Lizenzpakete für größere Unternehmen und Behörden mit mehr als 200 Lizenzen spezialisiert.',
     usedCta: 'Aktuelles Angebot ansehen',
     available: 'Aktuell verfügbar:',
     usedNotes: ['ab 500 Stück', 'ab 500 Stück', '2 Kerne, ab 50 Stück', '2 Kerne, ohne Software Assurance', 'ohne Software Assurance'],
@@ -135,7 +137,7 @@ const copy = {
     offerTitle: 'Alles, womit Ihr Unternehmen arbeitet.',
     bento: [
       { title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 bis 2024.' },
-      { title: 'Windows', text: 'Home, Pro & Enterprise.' },
+      { title: 'Windows', text: 'Pro & Enterprise.' },
       { title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.' },
     ],
     shop: 'Zum Shop',

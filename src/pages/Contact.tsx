@@ -20,7 +20,11 @@ import { getProduct as getRawProduct, licenseLabel, useCatalog } from '../data/p
 import { inquiryConfigured, sendInquiry } from '../lib/inquiry'
 import { useCopy } from '../i18n/lang'
 
-const topicIds = ['software', 'quote', 'advice', 'support', 'other'] as const
+// We only serve organisations with more than 200 licenses; bulk-only products may require more.
+const MIN_LICENSES = 200
+const minQty = (productMin?: number) => Math.max(MIN_LICENSES, productMin ?? 0)
+
+const topicIds =['software', 'quote', 'advice', 'support', 'other'] as const
 
 const copy = {
   en: {
@@ -28,7 +32,7 @@ const copy = {
     title1: 'Let’s find the ',
     title2: 'right license',
     title3: ' together.',
-    text: 'Tell us which software you need. A licensing specialist will reply with a personal offer within one business day.',
+    text: 'We work with companies and public-sector organisations that need more than 200 licenses. Tell us what you need – a licensing specialist will reply with a personal offer within one business day.',
     topics: ['Request software', 'Volume quote', 'License advice', 'Activation help', 'Something else'],
     reach: 'Reach us directly',
     email: 'E-mail',
@@ -47,9 +51,9 @@ const copy = {
     software: 'Software',
     choose: '— Choose a product —',
     remove: 'Remove product',
-    qty: 'Number of licenses',
+    qty: 'Number of licenses (min. 200)',
     name: 'Full name *',
-    company: 'Company',
+    company: 'Company / organisation *',
     emailField: 'E-mail *',
     phoneField: 'Phone',
     message: 'Message *',
@@ -66,7 +70,7 @@ const copy = {
     title1: 'Gemeinsam finden wir die ',
     title2: 'passende Lizenz',
     title3: '.',
-    text: 'Sagen Sie uns, welche Software Sie brauchen. Ein Lizenzspezialist antwortet innerhalb eines Werktags mit einem persönlichen Angebot.',
+    text: 'Wir arbeiten mit Unternehmen und öffentlichen Einrichtungen, die mehr als 200 Lizenzen benötigen. Sagen Sie uns, was Sie brauchen – ein Lizenzspezialist antwortet innerhalb eines Werktags mit einem persönlichen Angebot.',
     topics: ['Software anfragen', 'Mengenangebot', 'Lizenzberatung', 'Hilfe bei Aktivierung', 'Etwas anderes'],
     reach: 'Direkter Kontakt',
     email: 'E-Mail',
@@ -85,9 +89,9 @@ const copy = {
     software: 'Software',
     choose: '— Produkt auswählen —',
     remove: 'Produkt entfernen',
-    qty: 'Anzahl der Lizenzen',
+    qty: 'Anzahl der Lizenzen (mind. 200)',
     name: 'Vollständiger Name *',
-    company: 'Firma',
+    company: 'Firma / Organisation *',
     emailField: 'E-Mail *',
     phoneField: 'Telefon',
     message: 'Nachricht *',
@@ -301,7 +305,14 @@ export default function Contact() {
                     {product && (
                       <label className="field field--qty">
                         <span>{c.qty}</span>
-                        <input type="number" name="quantity" min={1} defaultValue={1} />
+                        <input
+                          key={product.id}
+                          required
+                          type="number"
+                          name="quantity"
+                          min={minQty(product.minQuantity)}
+                          defaultValue={minQty(product.minQuantity)}
+                        />
                       </label>
                     )}
                   </div>
@@ -314,7 +325,7 @@ export default function Contact() {
                   </label>
                   <label className="field">
                     <span>{c.company}</span>
-                    <input name="company" autoComplete="organization" />
+                    <input required name="company" autoComplete="organization" />
                   </label>
                 </div>
                 <div className="field-row">

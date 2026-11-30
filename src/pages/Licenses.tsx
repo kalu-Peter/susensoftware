@@ -26,9 +26,9 @@ const compareValues = [
 
 type Rec = { name: string; text: string }
 
-function recommend(ans: number[], recs: { sub: Rec; retail: Rec; volume: Rec; used: Rec }) {
+// We only serve companies and public-sector organisations with 200+ licenses, so the finder never suggests Retail.
+function recommend(ans: number[], recs: { sub: Rec; volume: Rec; used: Rec }) {
   if (ans[2] === 1) return recs.sub
-  if (ans[0] === 0 && ans[1] === 0) return recs.retail
   if (ans[1] === 1) return recs.volume
   return recs.used
 }
@@ -48,7 +48,7 @@ const copy = {
         name: 'Retail',
         short: 'One license, one user – transferable.',
         text: 'A retail (FPP) license is bought by an individual or business and tied to the buyer, not the device. You can uninstall it from one PC and activate it on another.',
-        good: ['Can move to a new PC', 'Ideal for home and small offices', 'Perpetual – pay once'],
+        good: ['Can move to a new PC', 'Simple for single workstations', 'Perpetual – pay once'],
         watch: ['Usually the highest price per seat'],
       },
       {
@@ -91,15 +91,14 @@ const copy = {
     finderText: 'Answer three quick questions and we will point you in the right direction.',
     questionOf: (n: number, total: number) => `Question ${n} of ${total}`,
     quiz: [
-      { q: 'Who will use the software?', a: ['Just me / my household', 'My company'] },
-      { q: 'How many computers?', a: ['1 – 4', '5 or more'] },
+      { q: 'What kind of organisation are you?', a: ['Company', 'Public authority / government'] },
+      { q: 'How many licenses do you need?', a: ['200 – 999', '1,000 or more'] },
       { q: 'What matters most?', a: ['Lowest price', 'Always the newest version'] },
     ],
     weRecommend: 'We recommend',
     recs: {
       sub: { name: 'Subscription', text: 'You want the newest features and cloud services – a subscription fits best.' },
-      retail: { name: 'Retail', text: 'A retail license is simple, transferable and yours forever.' },
-      volume: { name: 'Used / Volume', text: 'For several seats, remarketed volume licenses give you the most value.' },
+      volume: { name: 'Used / Volume', text: 'For large rollouts, remarketed volume licenses give you the most value.' },
       used: { name: 'Used / Remarketed', text: 'You get genuine perpetual licenses at a fraction of the price.' },
     },
     browse: 'Browse products',
@@ -129,7 +128,7 @@ const copy = {
         name: 'Retail',
         short: 'Eine Lizenz, ein Nutzer – übertragbar.',
         text: 'Eine Retail-Lizenz (FPP) wird von einer Person oder einem Unternehmen gekauft und ist an den Käufer gebunden, nicht an das Gerät. Sie können sie auf einem PC deinstallieren und auf einem anderen aktivieren.',
-        good: ['Auf einen neuen PC übertragbar', 'Ideal für Zuhause und kleine Büros', 'Dauerlizenz – einmal zahlen'],
+        good: ['Auf einen neuen PC übertragbar', 'Einfach für einzelne Arbeitsplätze', 'Dauerlizenz – einmal zahlen'],
         watch: ['Meist der höchste Preis pro Arbeitsplatz'],
       },
       {
@@ -172,15 +171,14 @@ const copy = {
     finderText: 'Beantworten Sie drei kurze Fragen und wir zeigen Ihnen die richtige Richtung.',
     questionOf: (n: number, total: number) => `Frage ${n} von ${total}`,
     quiz: [
-      { q: 'Wer wird die Software nutzen?', a: ['Nur ich / mein Haushalt', 'Mein Unternehmen'] },
-      { q: 'Wie viele Computer?', a: ['1 – 4', '5 oder mehr'] },
+      { q: 'Welche Art von Organisation sind Sie?', a: ['Unternehmen', 'Behörde / öffentliche Einrichtung'] },
+      { q: 'Wie viele Lizenzen benötigen Sie?', a: ['200 – 999', '1.000 oder mehr'] },
       { q: 'Was ist Ihnen am wichtigsten?', a: ['Niedrigster Preis', 'Immer die neueste Version'] },
     ],
     weRecommend: 'Unsere Empfehlung',
     recs: {
       sub: { name: 'Abonnement', text: 'Sie möchten die neuesten Funktionen und Cloud-Dienste – ein Abonnement passt am besten.' },
-      retail: { name: 'Retail', text: 'Eine Retail-Lizenz ist einfach, übertragbar und gehört Ihnen für immer.' },
-      volume: { name: 'Gebraucht / Volumen', text: 'Für mehrere Arbeitsplätze bieten gebrauchte Volumenlizenzen den größten Mehrwert.' },
+      volume: { name: 'Gebraucht / Volumen', text: 'Für große Rollouts bieten gebrauchte Volumenlizenzen den größten Mehrwert.' },
       used: { name: 'Gebraucht', text: 'Sie erhalten originale Dauerlizenzen zu einem Bruchteil des Preises.' },
     },
     browse: 'Produkte ansehen',

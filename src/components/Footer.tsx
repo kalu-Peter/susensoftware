@@ -7,7 +7,7 @@ const YEAR = new Date().getFullYear()
 
 const copy = {
   en: {
-    lead: 'Genuine software licenses for businesses and individuals. Fair prices, fast delivery, real people behind every key.',
+    lead: 'Used software since 2008. License packages for companies and public-sector organisations with more than 200 licenses.',
     genuine: '100% genuine licenses',
     services: 'Services',
     shopLink: 'Shop & Offers',
@@ -22,7 +22,7 @@ const copy = {
     imprint: 'Imprint',
   },
   de: {
-    lead: 'Originale Softwarelizenzen für Unternehmen und Privatpersonen. Faire Preise, schnelle Lieferung und echte Menschen hinter jedem Key.',
+    lead: 'Gebrauchte Software seit 2008. Lizenzpakete für Unternehmen und öffentliche Einrichtungen mit mehr als 200 Lizenzen.',
     genuine: '100 % Originallizenzen',
     services: 'Leistungen',
     shopLink: 'Shop & Angebote',
