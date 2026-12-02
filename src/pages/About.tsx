@@ -36,7 +36,7 @@ const copy = {
     journeyEyebrow: 'Our journey',
     journeyTitle: 'How we got here.',
     timeline: [
-      ['2008', 'Herr Susen starts trading second-hand software.'],
+      ['2008', 'Axel Susen starts trading second-hand software.'],
       ['Growing with our customers', 'Server, CAL and volume licensing become the core of our business.'],
       ['Focus on larger organisations', 'We concentrate on companies and public authorities with large license requirements.'],
       ['Today', 'Specialised in license packages of 200+ licenses for companies and government organisations.'],
