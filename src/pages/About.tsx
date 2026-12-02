@@ -15,7 +15,7 @@ const copy = {
     storyEyebrow: 'Our story',
     storyTitle: 'Trading used software since 2008.',
     story1:
-      'Herr Susen has been dealing in second-hand software since 2008. Over the years we have helped organisations buy genuine licenses for far less than new, and helped others turn licenses they no longer need back into budget.',
+      'Axel Susen has been dealing in second-hand software since 2008. Over the years we have helped organisations buy genuine licenses for far less than new, and helped others turn licenses they no longer need back into budget.',
     story2:
       'Today Susen Software specialises in license packages for larger companies and government organisations. We work with customers who need more than 200 licenses, source genuine volumes, document the full chain of ownership and stay with you through deployment and audits.',
     talk: 'Talk to us',
