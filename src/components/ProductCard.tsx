@@ -6,14 +6,14 @@ import { useLang } from '../i18n/lang'
 
 const copy = {
   en: {
-    bestseller: 'Bestseller',
+    bestseller: 'Featured',
     from: (n: number) => `From ${n} units`,
     price: 'Price on request',
     request: (name: string) => `Request ${name}`,
     requestTitle: 'Request this software',
   },
   de: {
-    bestseller: 'Bestseller',
+    bestseller: 'Empfohlen',
     from: (n: number) => `Ab ${n} Stück`,
     price: 'Preis auf Anfrage',
     request: (name: string) => `${name} anfragen`,

@@ -84,8 +84,8 @@ const copy = {
     dealTag: 'Offer of the week',
     dealText: (offer?: string) => `${offer}. Ask for your personal price.`,
     dealCta: 'Request an offer',
-    bestEyebrow: 'Bestsellers',
-    bestTitle: 'Popular right now.',
+    bestEyebrow: 'Our software',
+    bestTitle: 'Some of our products.',
     seeAll: 'See all products',
     perks: [
       { title: '100% genuine', text: 'Every key is original and traceable, with documentation for audits.' },
@@ -93,9 +93,9 @@ const copy = {
       { title: 'Real support', text: 'Talk to experts who help with installation and activation.' },
       { title: 'Fair prices', text: 'Save up to 60% compared to buying new retail licenses.' },
     ],
-    ctaTitle: 'Not sure which license you need?',
-    ctaText: 'Tell us about your setup and get a free, no-obligation recommendation.',
-    ctaAdvice: 'Get free advice',
+    ctaTitle: 'Know what you need?',
+    ctaText: 'Send us the products and quantities and get a free, no-obligation offer at the best price.',
+    ctaAdvice: 'Request an offer',
   },
   de: {
     heroEyebrow: 'Herr Susen: gebrauchte Software seit 2008',
@@ -129,8 +129,8 @@ const copy = {
     dealTag: 'Angebot der Woche',
     dealText: (offer?: string) => `${offer}. Fragen Sie Ihren persönlichen Preis an.`,
     dealCta: 'Angebot anfragen',
-    bestEyebrow: 'Bestseller',
-    bestTitle: 'Gerade besonders gefragt.',
+    bestEyebrow: 'Unsere Software',
+    bestTitle: 'Eine Auswahl unserer Produkte.',
     seeAll: 'Alle Produkte ansehen',
     perks: [
       { title: '100 % original', text: 'Jeder Key ist original und nachvollziehbar, mit Dokumentation für Audits.' },
@@ -138,9 +138,9 @@ const copy = {
       { title: 'Echter Support', text: 'Sprechen Sie mit Experten, die bei Installation und Aktivierung helfen.' },
       { title: 'Faire Preise', text: 'Sparen Sie bis zu 60 % gegenüber neuen Retail-Lizenzen.' },
     ],
-    ctaTitle: 'Nicht sicher, welche Lizenz Sie brauchen?',
-    ctaText: 'Erzählen Sie uns von Ihrer IT-Umgebung und erhalten Sie eine kostenlose, unverbindliche Empfehlung.',
-    ctaAdvice: 'Kostenlose Beratung',
+    ctaTitle: 'Sie wissen, was Sie brauchen?',
+    ctaText: 'Nennen Sie uns Produkte und Stückzahlen und erhalten Sie ein kostenloses, unverbindliches Angebot zum besten Preis.',
+    ctaAdvice: 'Angebot anfordern',
   },
 }
 
