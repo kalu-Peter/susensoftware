@@ -15,7 +15,7 @@ const copy = {
     storyEyebrow: 'Our story',
     storyTitle: 'Trading used software since 2008.',
     story1:
-      'Herr Susen has been dealing in second-hand software since 2008. Over the years we have helped organisations buy genuine licenses for far less than new – and helped others turn licenses they no longer need back into budget.',
+      'Herr Susen has been dealing in second-hand software since 2008. Over the years we have helped organisations buy genuine licenses for far less than new, and helped others turn licenses they no longer need back into budget.',
     story2:
       'Today Susen Software specialises in license packages for larger companies and government organisations. We work with customers who need more than 200 licenses, source genuine volumes, document the full chain of ownership and stay with you through deployment and audits.',
     talk: 'Talk to us',
@@ -30,7 +30,7 @@ const copy = {
     values: [
       { title: 'Honesty first', text: 'Only genuine, traceable licenses. If something is not right for you, we say so.' },
       { title: 'Clarity', text: 'Licensing is confusing. We explain it in plain language, without the jargon.' },
-      { title: 'Partnership', text: 'We stay with you after the sale – for activation, audits and the next upgrade.' },
+      { title: 'Partnership', text: 'We stay with you after the sale: for activation, audits and the next upgrade.' },
       { title: 'Sustainable IT', text: 'Reusing licenses keeps good software working longer and budgets healthier.' },
     ],
     journeyEyebrow: 'Our journey',
@@ -54,7 +54,7 @@ const copy = {
     storyEyebrow: 'Unsere Geschichte',
     storyTitle: 'Handel mit gebrauchter Software seit 2008.',
     story1:
-      'Herr Susen handelt seit 2008 mit gebrauchter Software. Seitdem haben wir Organisationen geholfen, Originallizenzen deutlich günstiger als neu zu kaufen – und anderen, nicht mehr benötigte Lizenzen wieder in Budget zu verwandeln.',
+      'Herr Susen handelt seit 2008 mit gebrauchter Software. Seitdem haben wir Organisationen geholfen, Originallizenzen deutlich günstiger als neu zu kaufen, und anderen, nicht mehr benötigte Lizenzen wieder in Budget zu verwandeln.',
     story2:
       'Heute ist Susen Software auf Lizenzpakete für größere Unternehmen und Behörden spezialisiert. Wir arbeiten mit Kunden, die mehr als 200 Lizenzen benötigen, beschaffen Originallizenzen in großen Mengen, dokumentieren die gesamte Eigentumskette und begleiten Sie bei Rollout und Audits.',
     talk: 'Sprechen Sie mit uns',
@@ -68,8 +68,8 @@ const copy = {
     valuesTitle: 'Unsere Werte.',
     values: [
       { title: 'Ehrlichkeit zuerst', text: 'Nur originale, nachvollziehbare Lizenzen. Wenn etwas nicht zu Ihnen passt, sagen wir es Ihnen.' },
-      { title: 'Klarheit', text: 'Lizenzierung ist verwirrend. Wir erklären sie verständlich – ohne Fachchinesisch.' },
-      { title: 'Partnerschaft', text: 'Wir begleiten Sie auch nach dem Kauf – bei Aktivierung, Audits und dem nächsten Upgrade.' },
+      { title: 'Klarheit', text: 'Lizenzierung ist verwirrend. Wir erklären sie verständlich, ohne Fachchinesisch.' },
+      { title: 'Partnerschaft', text: 'Wir begleiten Sie auch nach dem Kauf: bei Aktivierung, Audits und dem nächsten Upgrade.' },
       { title: 'Nachhaltige IT', text: 'Wiederverwendete Lizenzen halten gute Software länger im Einsatz und Budgets gesünder.' },
     ],
     journeyEyebrow: 'Unser Weg',

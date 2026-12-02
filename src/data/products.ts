@@ -1,4 +1,4 @@
-// Product catalogue. Prices are not shown – customers send an inquiry instead.
+// Product catalogue. Prices are not shown; customers send an inquiry instead.
 
 import { useMemo } from 'react'
 import { useLang } from '../i18n/lang'
@@ -24,7 +24,7 @@ export interface Product {
   license: LicenseKind
   description: string
   popular?: boolean
-  /** Short promo label, e.g. "Volume discount" – shown as an offer. */
+  /** Short promo label, e.g. "Volume discount", shown as an offer. */
   offer?: string
   /** Minimum order quantity for bulk-only items. */
   minQuantity?: number
@@ -61,7 +61,7 @@ export const products: Product[] = [
     edition: 'LTSC',
     license: 'Volume',
     description:
-      'The essential Office apps for everyday work – Word, Excel, PowerPoint and Outlook – as a one-time purchase for one PC.',
+      'The essential Office apps for everyday work (Word, Excel, PowerPoint and Outlook) as a one-time purchase for one PC.',
     features: ['Word, Excel, PowerPoint, Outlook', 'For 1 PC', 'Perpetual license'],
   },
   {
@@ -71,7 +71,7 @@ export const products: Product[] = [
     edition: 'LTSC',
     license: 'Used / Remarketed',
     description:
-      'Genuine remarketed Office 2021 Professional Plus licenses with full ownership documentation – the full suite at a much lower cost than new.',
+      'Genuine remarketed Office 2021 Professional Plus licenses with full ownership documentation: the full suite at a much lower cost than new.',
     offer: 'Best value',
     features: ['Full Office suite', 'Audit-proof documentation', 'Perpetual license'],
   },
@@ -93,7 +93,7 @@ export const products: Product[] = [
     edition: 'LTSC',
     license: 'Volume',
     description:
-      'Microsoft Excel 2024 as a standalone app – spreadsheets, charts and data analysis as a one-time purchase, without the rest of the Office suite.',
+      'Microsoft Excel 2024 as a standalone app: spreadsheets, charts and data analysis as a one-time purchase, without the rest of the Office suite.',
     features: ['Standalone Excel app', 'For 1 PC', 'Perpetual license'],
   },
   {
@@ -115,7 +115,7 @@ export const products: Product[] = [
     edition: 'LTSC 2024',
     license: 'Volume',
     description:
-      'A stable, long-term servicing edition of Windows 11 for critical systems, kiosks and industrial PCs – security updates without feature changes.',
+      'A stable, long-term servicing edition of Windows 11 for critical systems, kiosks and industrial PCs, with security updates without feature changes.',
     features: ['Long-term servicing', 'Enterprise security', 'Volume activation'],
   },
   {
@@ -148,7 +148,7 @@ export const products: Product[] = [
     edition: '16 Core',
     license: 'Used / Remarketed',
     description:
-      'Remarketed Windows Server 2022 Standard licenses – a cost-effective way to license proven server infrastructure.',
+      'Remarketed Windows Server 2022 Standard licenses: a cost-effective way to license proven server infrastructure.',
     features: ['2 virtual machines', 'Transfer certificate', 'Perpetual license'],
   },
   {
@@ -158,7 +158,7 @@ export const products: Product[] = [
     edition: '2 Core',
     license: 'Used / Remarketed',
     description:
-      'Used Windows Server 2025 Datacenter 2-core licenses for large virtualised environments – available in bulk from 50 units.',
+      'Used Windows Server 2025 Datacenter 2-core licenses for large virtualised environments, available in bulk from 50 units.',
     minQuantity: 50,
     features: ['Unlimited virtual machines', '2-core license pack', 'Transfer certificate'],
   },
@@ -210,7 +210,7 @@ export const products: Product[] = [
     edition: '16 Core',
     license: 'Used / Remarketed',
     description:
-      'Remarketed Windows Server 2022 Datacenter licenses for highly virtualised environments – unlimited virtual machines at a fraction of the new price.',
+      'Remarketed Windows Server 2022 Datacenter licenses for highly virtualised environments, with unlimited virtual machines at a fraction of the new price.',
     features: ['Unlimited virtual machines', 'Transfer certificate', 'Perpetual license'],
   },
   {
@@ -221,7 +221,7 @@ export const products: Product[] = [
     edition: 'Server',
     license: 'Used / Remarketed',
     description:
-      'Used SQL Server 2022 Standard server license – Microsoft’s proven database platform for business applications and reporting.',
+      'Used SQL Server 2022 Standard server license: Microsoft’s proven database platform for business applications and reporting.',
     features: ['Server + CAL licensing', 'Business intelligence', 'Transfer certificate'],
   },
   {
@@ -247,17 +247,17 @@ type ProductText = Pick<Product, 'description' | 'features'> & { edition?: strin
 const deText: Record<string, ProductText> = {
   'office-2024-pro': {
     description:
-      'Die komplette Office-Suite für Unternehmen: Word, Excel, PowerPoint, Outlook, Access und Publisher. Eine Dauerlizenz mit langfristigen Sicherheitsupdates – ganz ohne Abo.',
+      'Die komplette Office-Suite für Unternehmen: Word, Excel, PowerPoint, Outlook, Access und Publisher. Eine Dauerlizenz mit langfristigen Sicherheitsupdates, ganz ohne Abo.',
     features: ['Word, Excel, PowerPoint, Outlook', 'Inklusive Access & Publisher', 'Dauerlizenz'],
   },
   'office-2024-std': {
     description:
-      'Die wichtigsten Office-Apps für den Arbeitsalltag – Word, Excel, PowerPoint und Outlook – als Einmalkauf für einen PC.',
+      'Die wichtigsten Office-Apps für den Arbeitsalltag (Word, Excel, PowerPoint und Outlook) als Einmalkauf für einen PC.',
     features: ['Word, Excel, PowerPoint, Outlook', 'Für 1 PC', 'Dauerlizenz'],
   },
   'office-2021-pro': {
     description:
-      'Original gebrauchte Office 2021 Professional Plus Lizenzen mit vollständiger Eigentumsdokumentation – die komplette Suite deutlich günstiger als neu.',
+      'Original gebrauchte Office 2021 Professional Plus Lizenzen mit vollständiger Eigentumsdokumentation: die komplette Suite deutlich günstiger als neu.',
     features: ['Komplette Office-Suite', 'Revisionssichere Dokumentation', 'Dauerlizenz'],
   },
   'office-2019-std': {
@@ -267,17 +267,17 @@ const deText: Record<string, ProductText> = {
   },
   'excel-2024': {
     description:
-      'Microsoft Excel 2024 als Einzel-App – Tabellen, Diagramme und Datenanalyse als Einmalkauf, ohne den Rest der Office-Suite.',
+      'Microsoft Excel 2024 als Einzel-App: Tabellen, Diagramme und Datenanalyse als Einmalkauf, ohne den Rest der Office-Suite.',
     features: ['Excel als Einzel-App', 'Für 1 PC', 'Dauerlizenz'],
   },
   'win-11-pro': {
     description:
-      'Windows 11 Pro für Arbeitsplätze im Unternehmen – mit BitLocker-Verschlüsselung, Hyper-V, Remotedesktop und Domänenbeitritt.',
+      'Windows 11 Pro für Arbeitsplätze im Unternehmen, mit BitLocker-Verschlüsselung, Hyper-V, Remotedesktop und Domänenbeitritt.',
     features: ['BitLocker & Hyper-V', 'Domänenbeitritt', 'Unbegrenzte Aktivierung'],
   },
   'win-11-ent': {
     description:
-      'Eine stabile Langzeit-Edition von Windows 11 für kritische Systeme, Kiosk- und Industrie-PCs – Sicherheitsupdates ohne Funktionsänderungen.',
+      'Eine stabile Langzeit-Edition von Windows 11 für kritische Systeme, Kiosk- und Industrie-PCs, mit Sicherheitsupdates ohne Funktionsänderungen.',
     features: ['Long-Term Servicing', 'Enterprise-Sicherheit', 'Volumenaktivierung'],
   },
   'ws-2025-std': {
@@ -295,13 +295,13 @@ const deText: Record<string, ProductText> = {
   'ws-2022-std': {
     edition: '16 Kerne',
     description:
-      'Gebrauchte Windows Server 2022 Standard Lizenzen – eine kostengünstige Möglichkeit, bewährte Server-Infrastruktur zu lizenzieren.',
+      'Gebrauchte Windows Server 2022 Standard Lizenzen: eine kostengünstige Möglichkeit, bewährte Server-Infrastruktur zu lizenzieren.',
     features: ['2 virtuelle Maschinen', 'Übertragungszertifikat', 'Dauerlizenz'],
   },
   'ws-2025-dc-2core': {
     edition: '2 Kerne',
     description:
-      'Gebrauchte Windows Server 2025 Datacenter 2-Kern-Lizenzen für große virtualisierte Umgebungen – in großen Mengen ab 50 Stück erhältlich.',
+      'Gebrauchte Windows Server 2025 Datacenter 2-Kern-Lizenzen für große virtualisierte Umgebungen, in großen Mengen ab 50 Stück erhältlich.',
     features: ['Unbegrenzte virtuelle Maschinen', '2-Kern-Lizenzpaket', 'Übertragungszertifikat'],
   },
   'ws-2025-user-cal': {
@@ -329,18 +329,18 @@ const deText: Record<string, ProductText> = {
   'ws-2022-dc': {
     edition: '16 Kerne',
     description:
-      'Gebrauchte Windows Server 2022 Datacenter Lizenzen für stark virtualisierte Umgebungen – unbegrenzt viele virtuelle Maschinen zu einem Bruchteil des Neupreises.',
+      'Gebrauchte Windows Server 2022 Datacenter Lizenzen für stark virtualisierte Umgebungen, mit unbegrenzt viele virtuelle Maschinen zu einem Bruchteil des Neupreises.',
     features: ['Unbegrenzte virtuelle Maschinen', 'Übertragungszertifikat', 'Dauerlizenz'],
   },
   'sql-2022-std': {
     description:
-      'Gebrauchte SQL Server 2022 Standard Serverlizenz – Microsofts bewährte Datenbankplattform für Geschäftsanwendungen und Reporting.',
+      'Gebrauchte SQL Server 2022 Standard Serverlizenz: Microsofts bewährte Datenbankplattform für Geschäftsanwendungen und Reporting.',
     features: ['Server- + CAL-Lizenzierung', 'Business Intelligence', 'Übertragungszertifikat'],
   },
   'sql-2022-std-device-cal': {
     edition: '1 Gerät',
     description:
-      'Gebrauchte SQL Server 2022 Standard Device CALs. Jede CAL erlaubt einem Gerät den Zugriff auf SQL Server 2022 – unabhängig davon, wie viele Personen es nutzen.',
+      'Gebrauchte SQL Server 2022 Standard Device CALs. Jede CAL erlaubt einem Gerät den Zugriff auf SQL Server 2022, unabhängig davon, wie viele Personen es nutzen.',
     features: ['Zugriff für 1 Gerät', 'Beliebig viele Benutzer', 'Übertragungszertifikat'],
   },
 }

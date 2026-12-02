@@ -57,11 +57,11 @@ const perkIcons = [ShieldCheck, Award, Headset, BadgeCheck]
 
 const copy = {
   en: {
-    heroEyebrow: 'Herr Susen – used software since 2008',
+    heroEyebrow: 'Herr Susen: used software since 2008',
     heroTitle1: 'Genuine software.',
     heroTitle2: 'Smarter prices.',
     heroText:
-      'License packages for companies and public-sector organisations with more than 200 licenses – Microsoft Office, Windows and Server, genuine and audit-proof.',
+      'License packages for companies and public-sector organisations with more than 200 licenses: Microsoft Office, Windows and Server, genuine and audit-proof.',
     explore: 'Explore the shop',
     verified: 'Verified',
     since: 'Since 2008',
@@ -80,13 +80,13 @@ const copy = {
     offerEyebrow: 'What we offer',
     offerTitle: 'Everything your business runs on.',
     bento: [
-      { title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 to 2024.' },
+      { title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint, 2019 to 2024.' },
       { title: 'Windows', text: 'Pro & Enterprise.' },
       { title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.' },
     ],
     shop: 'Shop',
     dealTag: 'Offer of the week',
-    dealText: (offer?: string) => `${offer} – ask for your personal price.`,
+    dealText: (offer?: string) => `${offer}. Ask for your personal price.`,
     dealCta: 'Request an offer',
     stepsEyebrow: 'How it works',
     stepsTitle: 'From inquiry to key in three steps.',
@@ -94,7 +94,7 @@ const copy = {
     askExpert: 'Ask an expert',
     steps: [
       { title: 'Pick your software', text: 'Browse the shop and click “Request” on the product you need.' },
-      { title: 'Get your personal offer', text: 'Send us a short inquiry – we reply with a price and all license details.' },
+      { title: 'Get your personal offer', text: 'Send us a short inquiry and we reply with a price and all license details.' },
       { title: 'Receive your key', text: 'Keys, download links and an activation guide land in your inbox.' },
     ],
     bestEyebrow: 'Bestsellers',
@@ -111,11 +111,11 @@ const copy = {
     ctaAdvice: 'Get free advice',
   },
   de: {
-    heroEyebrow: 'Herr Susen – gebrauchte Software seit 2008',
+    heroEyebrow: 'Herr Susen: gebrauchte Software seit 2008',
     heroTitle1: 'Original-Software.',
     heroTitle2: 'Clevere Preise.',
     heroText:
-      'Lizenzpakete für Unternehmen und öffentliche Einrichtungen mit mehr als 200 Lizenzen – Microsoft Office, Windows und Server, original und revisionssicher.',
+      'Lizenzpakete für Unternehmen und öffentliche Einrichtungen mit mehr als 200 Lizenzen: Microsoft Office, Windows und Server, original und revisionssicher.',
     explore: 'Zum Shop',
     verified: 'Geprüft',
     since: 'Seit 2008',
@@ -125,7 +125,7 @@ const copy = {
     usedEyebrow: 'Gebrauchte Software',
     usedTitle: 'Sie suchen gebrauchte Softwarelizenzen?',
     usedText1:
-      'Dann sind Sie bei uns genau richtig. Hier finden Sie gebrauchte Software zu günstigen Preisen – darunter Serverlizenzen, CALs und Office-Lizenzen.',
+      'Dann sind Sie bei uns genau richtig. Hier finden Sie gebrauchte Software zu günstigen Preisen, darunter Serverlizenzen, CALs und Office-Lizenzen.',
     usedText2:
       'Wir haben uns auf Microsoft-Lizenzpakete für größere Unternehmen und Behörden mit mehr als 200 Lizenzen spezialisiert.',
     usedCta: 'Aktuelles Angebot ansehen',
@@ -134,13 +134,13 @@ const copy = {
     offerEyebrow: 'Unser Angebot',
     offerTitle: 'Alles, womit Ihr Unternehmen arbeitet.',
     bento: [
-      { title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint – 2019 bis 2024.' },
+      { title: 'Microsoft Office', text: 'Word, Excel, Outlook, PowerPoint, 2019 bis 2024.' },
       { title: 'Windows', text: 'Pro & Enterprise.' },
       { title: 'Server & CALs', text: 'Windows Server, SQL Server & CALs.' },
     ],
     shop: 'Zum Shop',
     dealTag: 'Angebot der Woche',
-    dealText: (offer?: string) => `${offer} – fragen Sie Ihren persönlichen Preis an.`,
+    dealText: (offer?: string) => `${offer}. Fragen Sie Ihren persönlichen Preis an.`,
     dealCta: 'Angebot anfragen',
     stepsEyebrow: 'So funktioniert’s',
     stepsTitle: 'In drei Schritten von der Anfrage zum Key.',
@@ -148,14 +148,14 @@ const copy = {
     askExpert: 'Experten fragen',
     steps: [
       { title: 'Software auswählen', text: 'Stöbern Sie im Shop und klicken Sie beim gewünschten Produkt auf „Anfragen“.' },
-      { title: 'Persönliches Angebot erhalten', text: 'Senden Sie uns eine kurze Anfrage – wir antworten mit Preis und allen Lizenzdetails.' },
+      { title: 'Persönliches Angebot erhalten', text: 'Senden Sie uns eine kurze Anfrage und wir antworten mit Preis und allen Lizenzdetails.' },
       { title: 'Key erhalten', text: 'Keys, Download-Links und eine Aktivierungsanleitung kommen per E-Mail.' },
     ],
     bestEyebrow: 'Bestseller',
     bestTitle: 'Gerade besonders gefragt.',
     seeAll: 'Alle Produkte ansehen',
     perks: [
-      { title: '100 % original', text: 'Jeder Key ist original und nachvollziehbar – mit Dokumentation für Audits.' },
+      { title: '100 % original', text: 'Jeder Key ist original und nachvollziehbar, mit Dokumentation für Audits.' },
       { title: 'Erfahrung seit 2008', text: 'Herr Susen handelt seit 2008 mit gebrauchter Software.' },
       { title: 'Echter Support', text: 'Sprechen Sie mit Experten, die bei Installation und Aktivierung helfen.' },
       { title: 'Faire Preise', text: 'Sparen Sie bis zu 60 % gegenüber neuen Retail-Lizenzen.' },

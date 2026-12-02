@@ -10,7 +10,7 @@ function initialLang(): Lang {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'en' || saved === 'de') return saved
   } catch {
-    // Storage unavailable – fall back to the browser language.
+    // Storage unavailable: fall back to the browser language.
   }
   return navigator.language?.toLowerCase().startsWith('de') ? 'de' : 'en'
 }
@@ -23,7 +23,7 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
     try {
       localStorage.setItem(STORAGE_KEY, lang)
     } catch {
-      // Ignore – the choice just won't be remembered.
+      // Ignore; the choice just won't be remembered.
     }
   }, [lang])
 
