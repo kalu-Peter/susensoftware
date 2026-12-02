@@ -1,5 +1,5 @@
 // Vercel serverless version of public/api/contact.php (Vercel does not run PHP).
-// vercel.json rewrites /api/contact.php here, so the frontend is the same on both hosts.
+// The frontend calls /api/contact: on Vercel that is this function, on Apache .htaccess maps it to contact.php.
 //
 // Settings come from Vercel environment variables (Project → Settings → Environment Variables):
 //   SMTP_HOST, SMTP_PORT, SMTP_ENCRYPTION (ssl | tls), SMTP_USERNAME, SMTP_PASSWORD,

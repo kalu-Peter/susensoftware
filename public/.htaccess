@@ -21,7 +21,10 @@ AddDefaultCharset UTF-8
   # 2. Old License Guide page no longer exists.
   RewriteRule ^licenses/?$ / [L,R=301]
 
-  # 3. Single-page app: serve index.html for every route that is not a real file
+  # 3. Contact form endpoint: /api/contact -> api/contact.php (the frontend calls it without .php).
+  RewriteRule ^api/contact/?$ api/contact.php [L]
+
+  # 4. Single-page app: serve index.html for every route that is not a real file
   #    (/shop, /about, /contact ... keep working on refresh and direct links).
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

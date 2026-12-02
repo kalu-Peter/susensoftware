@@ -1,11 +1,12 @@
 import type { Product } from '../data/products'
 
 /**
- * Sends an inquiry to the company inbox (info@susensoftware.de) through the
- * PHP endpoint public/api/contact.php, which relays it via the IONOS SMTP server.
- * The SMTP password stays on the server (mail-config.php), never in the browser.
+ * Sends an inquiry to the configured recipients over SMTP via a server endpoint.
+ * /api/contact is extension-less so it works on both hosts: Apache rewrites it to
+ * public/api/contact.php (see public/.htaccess); Vercel runs the Node function api/contact.js.
+ * The SMTP password stays on the server, never in the browser.
  */
-const ENDPOINT = '/api/contact.php'
+const ENDPOINT = '/api/contact'
 
 export interface Inquiry {
   name: string

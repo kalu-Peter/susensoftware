@@ -8,6 +8,13 @@ export default defineConfig(({ mode }) => {
   const { VITE_API_PROXY } = loadEnv(mode, process.cwd())
   return {
     plugins: [react()],
-    server: VITE_API_PROXY ? { proxy: { '/api': VITE_API_PROXY } } : undefined,
+    server: VITE_API_PROXY
+      ? {
+          proxy: {
+            // php -S ignores .htaccess, so map /api/contact to the PHP file here.
+            '/api': { target: VITE_API_PROXY, rewrite: (p) => p.replace(/^\/api\/contact\/?$/, '/api/contact.php') },
+          },
+        }
+      : undefined,
   }
 })

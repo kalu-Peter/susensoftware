@@ -49,7 +49,7 @@ npm run dev
 
 ## Test deployment on Vercel
 
-Vercel does not run PHP, so there the form uses the Node function `api/contact.js` instead (`vercel.json` rewrites `/api/contact.php` to it). Set these under Vercel → Project → Settings → Environment Variables, then redeploy:
+Vercel does not run PHP, so there the form uses the Node function `api/contact.js` instead (the frontend calls `/api/contact`, which is this function on Vercel and `contact.php` on Apache). Set these under Vercel → Project → Settings → Environment Variables, then redeploy:
 
 | Name | Example |
 | --- | --- |
