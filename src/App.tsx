@@ -4,7 +4,6 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
-import Licenses from './pages/Licenses'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import { useCopy } from './i18n/lang'
@@ -41,7 +40,6 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
-          <Route path="/licenses" element={<Licenses />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

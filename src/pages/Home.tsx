@@ -2,13 +2,14 @@ import { Link } from 'react-router'
 import {
   ArrowRight,
   BadgeCheck,
+  Building2,
   Headset,
   KeyRound,
   LayoutGrid,
   Monitor,
   Server,
   ShieldCheck,
-  Zap,
+  Award,
   Search,
   Mail,
   Download,
@@ -52,21 +53,20 @@ const bento = [
 ]
 
 const stepIcons = [Search, Mail, Download]
-const perkIcons = [ShieldCheck, Zap, Headset, BadgeCheck]
+const perkIcons = [ShieldCheck, Award, Headset, BadgeCheck]
 
 const copy = {
   en: {
-    heroEyebrow: 'Licenses delivered same day',
+    heroEyebrow: 'Herr Susen – used software since 2008',
     heroTitle1: 'Genuine software.',
     heroTitle2: 'Smarter prices.',
     heroText:
-      'License packages for companies and public-sector organisations with more than 200 licenses – Microsoft Office, Windows and Server, genuine and audit-proof. Trading used software since 2008.',
+      'License packages for companies and public-sector organisations with more than 200 licenses – Microsoft Office, Windows and Server, genuine and audit-proof.',
     explore: 'Explore the shop',
-    howLicensing: 'How licensing works',
     verified: 'Verified',
-    deliveredIn: 'Delivered in 4 min',
+    since: 'Since 2008',
     genuine: 'Genuine',
-    chipA: 'Instant e-mail delivery',
+    chipA: 'For companies & public sector',
     chipB: 'Audit-proof',
     usedEyebrow: 'Used software',
     usedTitle: 'Looking for used software licenses?',
@@ -95,34 +95,32 @@ const copy = {
     steps: [
       { title: 'Pick your software', text: 'Browse the shop and click “Request” on the product you need.' },
       { title: 'Get your personal offer', text: 'Send us a short inquiry – we reply with a price and all license details.' },
-      { title: 'Receive your key', text: 'Keys, download links and an activation guide land in your inbox – usually within hours.' },
+      { title: 'Receive your key', text: 'Keys, download links and an activation guide land in your inbox.' },
     ],
     bestEyebrow: 'Bestsellers',
     bestTitle: 'Popular right now.',
     seeAll: 'See all products',
     perks: [
       { title: '100% genuine', text: 'Every key is original and traceable, with documentation for audits.' },
-      { title: 'Fast delivery', text: 'Most orders are delivered by e-mail the same business day.' },
+      { title: 'Experience since 2008', text: 'Herr Susen has been trading used software since 2008.' },
       { title: 'Real support', text: 'Talk to experts who help with installation and activation.' },
       { title: 'Fair prices', text: 'Save up to 60% compared to buying new retail licenses.' },
     ],
     ctaTitle: 'Not sure which license you need?',
     ctaText: 'Tell us about your setup and get a free, no-obligation recommendation.',
     ctaAdvice: 'Get free advice',
-    ctaGuide: 'Read the guide',
   },
   de: {
-    heroEyebrow: 'Lizenzen noch am selben Tag',
+    heroEyebrow: 'Herr Susen – gebrauchte Software seit 2008',
     heroTitle1: 'Original-Software.',
     heroTitle2: 'Clevere Preise.',
     heroText:
-      'Lizenzpakete für Unternehmen und öffentliche Einrichtungen mit mehr als 200 Lizenzen – Microsoft Office, Windows und Server, original und revisionssicher. Handel mit gebrauchter Software seit 2008.',
+      'Lizenzpakete für Unternehmen und öffentliche Einrichtungen mit mehr als 200 Lizenzen – Microsoft Office, Windows und Server, original und revisionssicher.',
     explore: 'Zum Shop',
-    howLicensing: 'So funktioniert Lizenzierung',
     verified: 'Geprüft',
-    deliveredIn: 'Geliefert in 4 Min.',
+    since: 'Seit 2008',
     genuine: 'Original',
-    chipA: 'Sofortige Lieferung per E-Mail',
+    chipA: 'Für Unternehmen & Behörden',
     chipB: 'Revisionssicher',
     usedEyebrow: 'Gebrauchte Software',
     usedTitle: 'Sie suchen gebrauchte Softwarelizenzen?',
@@ -151,21 +149,20 @@ const copy = {
     steps: [
       { title: 'Software auswählen', text: 'Stöbern Sie im Shop und klicken Sie beim gewünschten Produkt auf „Anfragen“.' },
       { title: 'Persönliches Angebot erhalten', text: 'Senden Sie uns eine kurze Anfrage – wir antworten mit Preis und allen Lizenzdetails.' },
-      { title: 'Key erhalten', text: 'Keys, Download-Links und eine Aktivierungsanleitung kommen per E-Mail – meist innerhalb weniger Stunden.' },
+      { title: 'Key erhalten', text: 'Keys, Download-Links und eine Aktivierungsanleitung kommen per E-Mail.' },
     ],
     bestEyebrow: 'Bestseller',
     bestTitle: 'Gerade besonders gefragt.',
     seeAll: 'Alle Produkte ansehen',
     perks: [
       { title: '100 % original', text: 'Jeder Key ist original und nachvollziehbar – mit Dokumentation für Audits.' },
-      { title: 'Schnelle Lieferung', text: 'Die meisten Bestellungen liefern wir noch am selben Werktag per E-Mail.' },
+      { title: 'Erfahrung seit 2008', text: 'Herr Susen handelt seit 2008 mit gebrauchter Software.' },
       { title: 'Echter Support', text: 'Sprechen Sie mit Experten, die bei Installation und Aktivierung helfen.' },
       { title: 'Faire Preise', text: 'Sparen Sie bis zu 60 % gegenüber neuen Retail-Lizenzen.' },
     ],
     ctaTitle: 'Nicht sicher, welche Lizenz Sie brauchen?',
     ctaText: 'Erzählen Sie uns von Ihrer IT-Umgebung und erhalten Sie eine kostenlose, unverbindliche Empfehlung.',
     ctaAdvice: 'Kostenlose Beratung',
-    ctaGuide: 'Zum Ratgeber',
   },
 }
 
@@ -196,9 +193,6 @@ export default function Home() {
               <Link to="/shop" className="btn btn--orange btn--lg">
                 {c.explore} <ArrowRight size={18} />
               </Link>
-              <Link to="/licenses" className="btn btn--ghost btn--lg">
-                {c.howLicensing}
-              </Link>
             </div>
           </div>
 
@@ -206,12 +200,10 @@ export default function Home() {
             <div className="keycard keycard--back">
               <img className="keycard__img" src={ws2025Std} alt="" />
               <span className="keycard__label">Windows Server 2025</span>
-              <code>XXXXX-XXXXX-XXXXX</code>
             </div>
             <div className="keycard keycard--mid">
               <img className="keycard__img" src={win11Pro} alt="" />
               <span className="keycard__label">Windows 11 Pro</span>
-              <code>XXXXX-XXXXX-XXXXX</code>
             </div>
             <div className="keycard keycard--front">
               <div className="keycard__row">
@@ -221,16 +213,13 @@ export default function Home() {
                 </span>
               </div>
               <span className="keycard__label">Office 2024 Professional Plus</span>
-              <code>
-                7H2KQ-<i>•••••</i>-<i>•••••</i>-M9X4P
-              </code>
               <div className="keycard__row keycard__meta">
-                <span>{c.deliveredIn}</span>
+                <span>{c.since}</span>
                 <strong>{c.genuine}</strong>
               </div>
             </div>
             <div className="float-chip float-chip--a">
-              <Zap size={14} /> {c.chipA}
+              <Building2 size={14} /> {c.chipA}
             </div>
             <div className="float-chip float-chip--b">
               <ShieldCheck size={14} /> {c.chipB}
@@ -416,9 +405,6 @@ export default function Home() {
           <div className="cta-band__actions">
             <Link to="/contact" className="btn btn--white btn--lg">
               {c.ctaAdvice}
-            </Link>
-            <Link to="/licenses" className="btn btn--ghost btn--lg">
-              {c.ctaGuide}
             </Link>
           </div>
         </Reveal>

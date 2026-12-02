@@ -2151,22 +2151,11 @@ a.channel:hover {
   display: grid;
   gap: 18px;
 }
-.topics {
-  border: 0;
-  padding: 0;
-  margin: 0 0 6px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.topics legend {
+.form-title {
   font-weight: 700;
   color: var(--navy-900);
   font-size: 1.15rem;
-  margin-bottom: 12px;
-}
-.topics .chip {
-  border-radius: 99px;
+  margin: 0 0 6px;
 }
 .field-row {
   display: grid;
@@ -2393,6 +2382,19 @@ a.channel:hover {
 }
 .footer a:hover {
   color: #fff;
+}
+.footer a.footer__address {
+  align-items: flex-start;
+}
+.footer__address svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.footer__days {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
 }
 .footer .btn {
   justify-self: start;

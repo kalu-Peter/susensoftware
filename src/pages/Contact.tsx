@@ -9,7 +9,6 @@ import {
   Loader2,
   Mail,
   MapPin,
-  MessageCircle,
   Package,
   Phone,
   Send,
@@ -24,30 +23,25 @@ import { useCopy } from '../i18n/lang'
 const MIN_LICENSES = 200
 const minQty = (productMin?: number) => Math.max(MIN_LICENSES, productMin ?? 0)
 
-const topicIds =['software', 'quote', 'advice', 'support', 'other'] as const
-
 const copy = {
   en: {
     eyebrow: 'Contact',
     title1: 'Let’s find the ',
-    title2: 'right license',
-    title3: ' together.',
-    text: 'We work with companies and public-sector organisations that need more than 200 licenses. Tell us what you need – a licensing specialist will reply with a personal offer within one business day.',
-    topics: ['Request software', 'Volume quote', 'License advice', 'Activation help', 'Something else'],
+    title2: 'best price',
+    title3: ' for your license.',
+    text: 'We work for companies and public-sector organisations that need more than 200 licenses. Tell us what you need – a licensing specialist will reply with a personal offer.',
+    formTitle: 'Request software',
     reach: 'Reach us directly',
     email: 'E-mail',
     phone: 'Phone',
-    chat: 'Chat with us',
     office: 'Office',
-    address: 'Your street 1, City',
-    hours: 'Business hours',
-    hoursDays: 'Mon – Fri · 08:00 – 18:00',
-    hoursReply: 'Replies within one business day',
+    address: 'Freiheitsstr. 22, 52134 Herzogenrath',
+    hours: 'Business days',
+    hoursDays: 'Monday – Thursday',
     sentTitle: 'Thank you – your inquiry was sent!',
-    sentText: 'We will reply with an offer within one business day.',
+    sentText: 'We will reply with a personal offer.',
     backShop: 'Back to the shop',
     another: 'Send another inquiry',
-    help: 'What can we help with?',
     software: 'Software',
     choose: '— Choose a product —',
     remove: 'Remove product',
@@ -67,25 +61,22 @@ const copy = {
   },
   de: {
     eyebrow: 'Kontakt',
-    title1: 'Gemeinsam finden wir die ',
-    title2: 'passende Lizenz',
-    title3: '.',
-    text: 'Wir arbeiten mit Unternehmen und öffentlichen Einrichtungen, die mehr als 200 Lizenzen benötigen. Sagen Sie uns, was Sie brauchen – ein Lizenzspezialist antwortet innerhalb eines Werktags mit einem persönlichen Angebot.',
-    topics: ['Software anfragen', 'Mengenangebot', 'Lizenzberatung', 'Hilfe bei Aktivierung', 'Etwas anderes'],
+    title1: 'Wir finden den ',
+    title2: 'besten Preis',
+    title3: ' für Ihre Lizenz.',
+    text: 'Wir arbeiten für Unternehmen und öffentliche Einrichtungen, die mehr als 200 Lizenzen benötigen. Sagen Sie uns, was Sie brauchen – ein Lizenzspezialist antwortet mit einem persönlichen Angebot.',
+    formTitle: 'Software anfragen',
     reach: 'Direkter Kontakt',
     email: 'E-Mail',
     phone: 'Telefon',
-    chat: 'Chatten Sie mit uns',
     office: 'Büro',
-    address: 'Ihre Straße 1, Stadt',
-    hours: 'Geschäftszeiten',
-    hoursDays: 'Mo – Fr · 08:00 – 18:00 Uhr',
-    hoursReply: 'Antwort innerhalb eines Werktags',
+    address: 'Freiheitsstr. 22, 52134 Herzogenrath',
+    hours: 'Geschäftstage',
+    hoursDays: 'Montag – Donnerstag',
     sentTitle: 'Vielen Dank – Ihre Anfrage wurde gesendet!',
-    sentText: 'Wir melden uns innerhalb eines Werktags mit einem Angebot.',
+    sentText: 'Wir melden uns mit einem persönlichen Angebot.',
     backShop: 'Zurück zum Shop',
     another: 'Weitere Anfrage senden',
-    help: 'Wobei können wir helfen?',
     software: 'Software',
     choose: '— Produkt auswählen —',
     remove: 'Produkt entfernen',
@@ -113,7 +104,6 @@ export default function Contact() {
   const [params, setParams] = useSearchParams()
   const productId = params.get('product')
   const product = getProduct(productId)
-  const [topic, setTopic] = useState(product ? 'software' : (params.get('topic') ?? 'advice'))
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
 
@@ -121,7 +111,6 @@ export default function Contact() {
     const next = new URLSearchParams(params)
     if (id) {
       next.set('product', id)
-      setTopic('software')
     } else next.delete('product')
     setParams(next, { replace: true })
   }
@@ -132,7 +121,6 @@ export default function Contact() {
     const f = new FormData(form)
     setStatus('sending')
     setError('')
-    const topicIndex = topicIds.indexOf(topic as (typeof topicIds)[number])
     try {
       await sendInquiry({
         name: String(f.get('name')),
@@ -142,7 +130,7 @@ export default function Contact() {
         quantity: String(f.get('quantity') ?? ''),
         message: String(f.get('message')),
         // The admin e-mail is always written in English.
-        topic: copy.en.topics[topicIndex] ?? topic,
+        topic: copy.en.formTitle,
         product: getRawProduct(productId),
         language: lang === 'de' ? 'German' : 'English',
       })
@@ -192,15 +180,6 @@ export default function Contact() {
                 <strong>+49 157 595 323 45</strong>
               </div>
             </a>
-            <a href="#" className="channel">
-              <span>
-                <MessageCircle size={20} />
-              </span>
-              <div>
-                <small>WhatsApp</small>
-                <strong>{c.chat}</strong>
-              </div>
-            </a>
             <div className="channel">
               <span>
                 <MapPin size={20} />
@@ -215,7 +194,6 @@ export default function Contact() {
               <div>
                 <strong>{c.hours}</strong>
                 <span>{c.hoursDays}</span>
-                <span>{c.hoursReply}</span>
               </div>
             </div>
           </aside>
@@ -237,86 +215,72 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={submit}>
-                <fieldset className="topics">
-                  <legend>{c.help}</legend>
-                  {topicIds.map((id, i) => (
-                    <button
-                      type="button"
-                      key={id}
-                      className={`chip ${topic === id ? 'chip--on' : ''}`}
-                      onClick={() => setTopic(id)}
-                    >
-                      {c.topics[i]}
-                    </button>
-                  ))}
-                </fieldset>
+                <h3 className="form-title">{c.formTitle}</h3>
 
-                {(topic === 'software' || topic === 'quote' || product) && (
-                  <div className="inquiry">
-                    <label className="field">
-                      <span>{c.software}</span>
-                      <select value={product?.id ?? ''} onChange={(e) => selectProduct(e.target.value)}>
-                        <option value="">{c.choose}</option>
-                        {categories.map((k) => (
-                          <optgroup key={k.id} label={k.label}>
-                            {products
-                              .filter((p) => p.category === k.id)
-                              .map((p) => (
-                                <option key={p.id} value={p.id}>
-                                  {p.name} ({p.edition})
-                                </option>
-                              ))}
-                          </optgroup>
-                        ))}
-                      </select>
-                    </label>
-
-                    {product && (
-                      <div className="inquiry__card" key={product.id}>
-                        <span className="inquiry__icon">
-                          <Package size={22} />
-                        </span>
-                        <div>
-                          <div className="ticket__tags">
-                            <span className="tag tag--blue">{licenseLabel(product.license, lang)}</span>
-                            <span className="tag tag--teal">{product.edition}</span>
-                          </div>
-                          <h4>{product.name}</h4>
-                          <p>{product.description}</p>
-                          <ul>
-                            {product.features.map((f) => (
-                              <li key={f}>
-                                <Check size={14} /> {f}
-                              </li>
+                <div className="inquiry">
+                  <label className="field">
+                    <span>{c.software}</span>
+                    <select value={product?.id ?? ''} onChange={(e) => selectProduct(e.target.value)}>
+                      <option value="">{c.choose}</option>
+                      {categories.map((k) => (
+                        <optgroup key={k.id} label={k.label}>
+                          {products
+                            .filter((p) => p.category === k.id)
+                            .map((p) => (
+                              <option key={p.id} value={p.id}>
+                                {p.name} ({p.edition})
+                              </option>
                             ))}
-                          </ul>
-                        </div>
-                        <button
-                          type="button"
-                          className="icon-btn inquiry__remove"
-                          onClick={() => selectProduct('')}
-                          aria-label={c.remove}
-                        >
-                          <X size={18} />
-                        </button>
-                      </div>
-                    )}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
 
-                    {product && (
-                      <label className="field field--qty">
-                        <span>{c.qty}</span>
-                        <input
-                          key={product.id}
-                          required
-                          type="number"
-                          name="quantity"
-                          min={minQty(product.minQuantity)}
-                          defaultValue={minQty(product.minQuantity)}
-                        />
-                      </label>
-                    )}
-                  </div>
-                )}
+                  {product && (
+                    <div className="inquiry__card" key={product.id}>
+                      <span className="inquiry__icon">
+                        <Package size={22} />
+                      </span>
+                      <div>
+                        <div className="ticket__tags">
+                          <span className="tag tag--blue">{licenseLabel(product.license, lang)}</span>
+                          <span className="tag tag--teal">{product.edition}</span>
+                        </div>
+                        <h4>{product.name}</h4>
+                        <p>{product.description}</p>
+                        <ul>
+                          {product.features.map((f) => (
+                            <li key={f}>
+                              <Check size={14} /> {f}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <button
+                        type="button"
+                        className="icon-btn inquiry__remove"
+                        onClick={() => selectProduct('')}
+                        aria-label={c.remove}
+                      >
+                        <X size={18} />
+                      </button>
+                    </div>
+                  )}
+
+                  {product && (
+                    <label className="field field--qty">
+                      <span>{c.qty}</span>
+                      <input
+                        key={product.id}
+                        required
+                        type="number"
+                        name="quantity"
+                        min={minQty(product.minQuantity)}
+                        defaultValue={minQty(product.minQuantity)}
+                      />
+                    </label>
+                  )}
+                </div>
 
                 <div className="field-row">
                   <label className="field">

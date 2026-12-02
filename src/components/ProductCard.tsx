@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ArrowRight, Check, Clock } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { licenseLabel } from '../data/products'
 import type { Product } from '../data/products'
 import { useLang } from '../i18n/lang'
@@ -55,9 +55,6 @@ export default function ProductCard({ product }: { product: Product }) {
       <div className="ticket__bottom">
         <div>
           <strong className="ticket__price">{c.price}</strong>
-          <small>
-            <Clock size={12} /> {product.delivery}
-          </small>
         </div>
         <Link
           to={`/contact?product=${product.id}`}

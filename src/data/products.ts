@@ -23,7 +23,6 @@ export interface Product {
   edition: string
   license: LicenseKind
   description: string
-  delivery: string
   popular?: boolean
   /** Short promo label, e.g. "Volume discount" – shown as an offer. */
   offer?: string
@@ -50,7 +49,6 @@ export const products: Product[] = [
     license: 'Volume',
     description:
       'The complete Office suite for businesses: Word, Excel, PowerPoint, Outlook, Access and Publisher. A perpetual license with long-term security updates and no subscription.',
-    delivery: 'Same-day delivery',
     popular: true,
     offer: 'Volume discount',
     features: ['Word, Excel, PowerPoint, Outlook', 'Access & Publisher included', 'Perpetual license'],
@@ -64,7 +62,6 @@ export const products: Product[] = [
     license: 'Volume',
     description:
       'The essential Office apps for everyday work – Word, Excel, PowerPoint and Outlook – as a one-time purchase for one PC.',
-    delivery: 'Same-day delivery',
     features: ['Word, Excel, PowerPoint, Outlook', 'For 1 PC', 'Perpetual license'],
   },
   {
@@ -75,7 +72,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Genuine remarketed Office 2021 Professional Plus licenses with full ownership documentation – the full suite at a much lower cost than new.',
-    delivery: 'Within 2 hours',
     offer: 'Best value',
     features: ['Full Office suite', 'Audit-proof documentation', 'Perpetual license'],
   },
@@ -87,7 +83,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Proven Office 2019 Standard for teams that need reliable core apps. Supplied with a license transfer certificate.',
-    delivery: 'Within 2 hours',
     features: ['Word, Excel, PowerPoint, Outlook', 'Transfer certificate', 'Perpetual license'],
   },
   {
@@ -99,7 +94,6 @@ export const products: Product[] = [
     license: 'Volume',
     description:
       'Microsoft Excel 2024 as a standalone app – spreadsheets, charts and data analysis as a one-time purchase, without the rest of the Office suite.',
-    delivery: 'Same-day delivery',
     features: ['Standalone Excel app', 'For 1 PC', 'Perpetual license'],
   },
   {
@@ -111,7 +105,6 @@ export const products: Product[] = [
     license: 'Retail',
     description:
       'Windows 11 Pro for business workstations, with BitLocker encryption, Hyper-V, Remote Desktop and domain join.',
-    delivery: 'Same-day delivery',
     popular: true,
     features: ['BitLocker & Hyper-V', 'Domain join', 'Lifetime activation'],
   },
@@ -123,7 +116,6 @@ export const products: Product[] = [
     license: 'Volume',
     description:
       'A stable, long-term servicing edition of Windows 11 for critical systems, kiosks and industrial PCs – security updates without feature changes.',
-    delivery: 'Within 2 hours',
     features: ['Long-term servicing', 'Enterprise security', 'Volume activation'],
   },
   {
@@ -135,7 +127,6 @@ export const products: Product[] = [
     license: 'Volume',
     description:
       'The newest Windows Server for physical or lightly virtualised environments. Covers 16 cores and includes rights for two virtual machines.',
-    delivery: 'Within 2 hours',
     popular: true,
     offer: 'New release',
     features: ['2 virtual machines', '16 core license pack', 'Downgrade rights'],
@@ -148,7 +139,6 @@ export const products: Product[] = [
     license: 'Volume',
     description:
       'For highly virtualised data centers and cloud environments: unlimited virtual machines, Storage Spaces Direct and software-defined networking.',
-    delivery: 'Within 2 hours',
     features: ['Unlimited virtual machines', 'Storage Spaces Direct', 'Downgrade rights'],
   },
   {
@@ -159,7 +149,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Remarketed Windows Server 2022 Standard licenses – a cost-effective way to license proven server infrastructure.',
-    delivery: 'Within 4 hours',
     features: ['2 virtual machines', 'Transfer certificate', 'Perpetual license'],
   },
   {
@@ -170,7 +159,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Used Windows Server 2025 Datacenter 2-core licenses for large virtualised environments – available in bulk from 50 units.',
-    delivery: 'Within 4 hours',
     minQuantity: 50,
     features: ['Unlimited virtual machines', '2-core license pack', 'Transfer certificate'],
   },
@@ -182,7 +170,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Used Windows Server 2025 User CALs. Each one lets a named user access Windows Server from any number of devices. Available from 500 units.',
-    delivery: 'Within 4 hours',
     minQuantity: 500,
     features: ['Access for 1 named user', 'Any number of devices', 'Transfer certificate'],
   },
@@ -194,7 +181,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Used Remote Desktop Services 2025 Device CALs. Each one lets a single device connect to remote desktops and apps. Available from 500 units.',
-    delivery: 'Within 4 hours',
     minQuantity: 500,
     features: ['Remote desktop access', 'Access for 1 device', 'Transfer certificate'],
   },
@@ -205,7 +191,6 @@ export const products: Product[] = [
     edition: '2 Core · without Software Assurance',
     license: 'Used / Remarketed',
     description: 'Used SQL Server 2025 Standard, licensed per core (2-core pack), without Software Assurance.',
-    delivery: 'Within 4 hours',
     features: ['Per-core licensing', 'Without Software Assurance', 'Transfer certificate'],
   },
   {
@@ -215,7 +200,6 @@ export const products: Product[] = [
     edition: 'Server · without Software Assurance',
     license: 'Used / Remarketed',
     description: 'Used SQL Server 2025 Standard server license, without Software Assurance.',
-    delivery: 'Within 4 hours',
     features: ['Server license', 'Without Software Assurance', 'Transfer certificate'],
   },
   {
@@ -227,7 +211,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Remarketed Windows Server 2022 Datacenter licenses for highly virtualised environments – unlimited virtual machines at a fraction of the new price.',
-    delivery: 'Within 4 hours',
     features: ['Unlimited virtual machines', 'Transfer certificate', 'Perpetual license'],
   },
   {
@@ -239,7 +222,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Used SQL Server 2022 Standard server license – Microsoft’s proven database platform for business applications and reporting.',
-    delivery: 'Within 4 hours',
     features: ['Server + CAL licensing', 'Business intelligence', 'Transfer certificate'],
   },
   {
@@ -251,7 +233,6 @@ export const products: Product[] = [
     license: 'Used / Remarketed',
     description:
       'Used SQL Server 2022 Standard Device CALs. Each one lets a single device access SQL Server 2022, regardless of how many people use it.',
-    delivery: 'Within 4 hours',
     features: ['Access for 1 device', 'Any number of users', 'Transfer certificate'],
   },
 ]
@@ -370,12 +351,6 @@ const deOffer: Record<string, string> = {
   'New release': 'Neuerscheinung',
 }
 
-const deDelivery: Record<string, string> = {
-  'Same-day delivery': 'Lieferung am selben Tag',
-  'Within 2 hours': 'Innerhalb von 2 Stunden',
-  'Within 4 hours': 'Innerhalb von 4 Stunden',
-}
-
 const deLicense: Record<LicenseKind, string> = {
   Retail: 'Retail',
   Volume: 'Volumen',
@@ -398,7 +373,6 @@ export function localizeProduct(p: Product, lang: Lang): Product {
   return {
     ...p,
     ...(t && { description: t.description, features: t.features, edition: t.edition ?? p.edition }),
-    delivery: deDelivery[p.delivery] ?? p.delivery,
     offer: p.offer && (deOffer[p.offer] ?? p.offer),
   }
 }

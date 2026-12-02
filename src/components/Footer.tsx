@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Mail, Phone, ShieldCheck } from 'lucide-react'
+import { CalendarDays, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
 import Logo from './Logo'
 import { useCopy } from '../i18n/lang'
 
@@ -11,11 +11,11 @@ const copy = {
     genuine: '100% genuine licenses',
     services: 'Services',
     shopLink: 'Shop & Offers',
-    guide: 'License Guide',
     about: 'About Us',
     shop: 'Shop',
     touch: 'Get in touch',
     contact: 'Contact us',
+    days: 'Monday – Thursday',
     rights: 'All rights reserved.',
     privacy: 'Privacy',
     terms: 'Terms',
@@ -26,11 +26,11 @@ const copy = {
     genuine: '100 % Originallizenzen',
     services: 'Leistungen',
     shopLink: 'Shop & Angebote',
-    guide: 'Lizenz-Ratgeber',
     about: 'Über uns',
     shop: 'Shop',
     touch: 'Kontakt',
     contact: 'Kontakt aufnehmen',
+    days: 'Montag – Donnerstag',
     rights: 'Alle Rechte vorbehalten.',
     privacy: 'Datenschutz',
     terms: 'AGB',
@@ -53,7 +53,6 @@ export default function Footer() {
         <div>
           <h4>{c.services}</h4>
           <Link to="/shop">{c.shopLink}</Link>
-          <Link to="/licenses">{c.guide}</Link>
           <Link to="/about">{c.about}</Link>
         </div>
         <div>
@@ -64,12 +63,28 @@ export default function Footer() {
         </div>
         <div>
           <h4>{c.touch}</h4>
-          <a href="mailto:info@susensoftware.com">
-            <Mail size={15} /> info@susensoftware.com
+          <a href="mailto:info@susensoftware.de">
+            <Mail size={15} /> info@susensoftware.de
           </a>
-          <a href="tel:+000000000">
-            <Phone size={15} /> +00 000 000 000
+          <a href="tel:+4915759532345">
+            <Phone size={15} /> +49 157 595 323 45
           </a>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Freiheitsstr.+22,+52134+Herzogenrath"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer__address"
+          >
+            <MapPin size={15} />
+            <span>
+              Freiheitsstr. 22
+              <br />
+              52134 Herzogenrath
+            </span>
+          </a>
+          <span className="footer__days">
+            <CalendarDays size={15} /> {c.days}
+          </span>
           <Link to="/contact" className="btn btn--orange btn--sm">
             {c.contact}
           </Link>

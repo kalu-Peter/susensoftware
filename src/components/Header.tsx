@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
-import { ChevronDown, Menu, X, Store, BookOpen, Users } from 'lucide-react'
+import { ChevronDown, Menu, X, Store, Users } from 'lucide-react'
 import Logo from './Logo'
 import LanguageSwitch from './LanguageSwitch'
 import { useCopy } from '../i18n/lang'
@@ -14,8 +14,7 @@ const copy = {
     homeAria: 'Susen Software home',
     menu: 'Toggle menu',
     items: [
-      { label: 'Shop & Offers', desc: 'Genuine licenses, instant delivery' },
-      { label: 'License Guide', desc: 'Understand what you are buying' },
+      { label: 'Shop & Offers', desc: 'Genuine licenses for companies' },
       { label: 'About Us', desc: 'Who we are and how we work' },
     ],
   },
@@ -27,8 +26,7 @@ const copy = {
     homeAria: 'Susen Software Startseite',
     menu: 'Menü öffnen/schließen',
     items: [
-      { label: 'Shop & Angebote', desc: 'Originallizenzen, sofortige Lieferung' },
-      { label: 'Lizenz-Ratgeber', desc: 'Verstehen, was Sie kaufen' },
+      { label: 'Shop & Angebote', desc: 'Originallizenzen für Unternehmen' },
       { label: 'Über uns', desc: 'Wer wir sind und wie wir arbeiten' },
     ],
   },
@@ -36,7 +34,6 @@ const copy = {
 
 const serviceLinks = [
   { to: '/shop', icon: Store },
-  { to: '/licenses', icon: BookOpen },
   { to: '/about', icon: Users },
 ]
 
