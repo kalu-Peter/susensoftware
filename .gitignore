@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# SMTP credentials for the contact form (see server/mail-config.example.php)
+mail-config.php

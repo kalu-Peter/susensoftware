@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { getProduct as getRawProduct, licenseLabel, useCatalog } from '../data/products'
-import { inquiryConfigured, sendInquiry } from '../lib/inquiry'
+import { sendInquiry } from '../lib/inquiry'
 import { useCopy } from '../i18n/lang'
 
 // We only serve organisations with more than 200 licenses; bulk-only products may require more.
@@ -56,7 +56,6 @@ const copy = {
     consent: 'I agree that my data is used to answer my request.',
     sending: 'Sending…',
     send: 'Send inquiry',
-    errNotConfigured: 'E-mail sending is not configured yet (missing VITE_WEB3FORMS_KEY).',
     errFailed: 'Your message could not be sent. Please try again.',
   },
   de: {
@@ -91,7 +90,6 @@ const copy = {
     consent: 'Ich bin damit einverstanden, dass meine Daten zur Beantwortung meiner Anfrage verwendet werden.',
     sending: 'Wird gesendet…',
     send: 'Anfrage senden',
-    errNotConfigured: 'Der E-Mail-Versand ist noch nicht eingerichtet (VITE_WEB3FORMS_KEY fehlt).',
     errFailed: 'Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.',
   },
 }
@@ -133,12 +131,12 @@ export default function Contact() {
         topic: copy.en.formTitle,
         product: getRawProduct(productId),
         language: lang === 'de' ? 'German' : 'English',
+        website: String(f.get('website') ?? ''),
       })
       form.reset()
       setStatus('sent')
     } catch (err) {
-      if (!inquiryConfigured) setError(c.errNotConfigured)
-      else if (lang === 'en' && err instanceof Error && err.message) setError(err.message)
+      if (lang === 'en' && err instanceof Error && err.message) setError(err.message)
       else setError(c.errFailed)
       setStatus('error')
     }
@@ -311,6 +309,15 @@ export default function Contact() {
                     placeholder={product ? c.msgProduct(product.name) : c.msgGeneric}
                   />
                 </label>
+                {/* Honeypot for spam bots: hidden from people and screen readers. */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+                />
                 <label className="check">
                   <input type="checkbox" required /> {c.consent}
                 </label>

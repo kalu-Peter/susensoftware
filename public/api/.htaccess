@@ -1,0 +1,4 @@
+# Only contact.php may be called from outside; the SMTP config must never be served.
+<FilesMatch "^mail-config">
+  Require all denied
+</FilesMatch>

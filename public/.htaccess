@@ -1,0 +1,60 @@
+# Production config for https://susensoftware.de (Apache shared hosting).
+# Vite copies this file into dist/ on every build; upload it together with the rest of dist/.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Force HTTPS and the canonical host (no www) in a single redirect.
+  #    The X-Forwarded-Proto check avoids redirect loops behind a host's SSL proxy.
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://susensoftware.de%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTP_HOST} !^susensoftware\.de$ [NC]
+  RewriteRule ^ https://susensoftware.de%{REQUEST_URI} [L,R=301]
+
+  # 2. Old License Guide page no longer exists.
+  RewriteRule ^licenses/?$ / [L,R=301]
+
+  # 3. Single-page app: serve index.html for every route that is not a real file
+  #    (/shop, /about, /contact ... keep working on refresh and direct links).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Caching: hashed build files in /assets never change, so cache them for a year.
+# index.html must always be revalidated so visitors get new releases immediately.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|jpg|jpeg|png|webp|avif|svg|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^(favicon\.svg|icons\.svg|robots\.txt|sitemap\.xml)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Security headers
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Never serve environment or config files if they end up on the server by mistake.
+<FilesMatch "^\.(env|git)|\.(env|log|md|json|lock|ts|tsx)$">
+  Require all denied
+</FilesMatch>
