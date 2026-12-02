@@ -10,9 +10,6 @@ import {
   Server,
   ShieldCheck,
   Award,
-  Search,
-  Mail,
-  Download,
 } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import ProductCard from '../components/ProductCard'
@@ -52,7 +49,6 @@ const bento = [
   { cat: 'server', icon: Server, cls: 'bento__item--dark', img: ws2025Std },
 ]
 
-const stepIcons = [Search, Mail, Download]
 const perkIcons = [ShieldCheck, Award, Headset, BadgeCheck]
 
 const copy = {
@@ -88,15 +84,6 @@ const copy = {
     dealTag: 'Offer of the week',
     dealText: (offer?: string) => `${offer}. Ask for your personal price.`,
     dealCta: 'Request an offer',
-    stepsEyebrow: 'How it works',
-    stepsTitle: 'From inquiry to key in three steps.',
-    stepsText: 'No complicated portals, no waiting weeks. We keep buying software simple.',
-    askExpert: 'Ask an expert',
-    steps: [
-      { title: 'Pick your software', text: 'Browse the shop and click “Request” on the product you need.' },
-      { title: 'Get your personal offer', text: 'Send us a short inquiry and we reply with a price and all license details.' },
-      { title: 'Receive your key', text: 'Keys, download links and an activation guide land in your inbox.' },
-    ],
     bestEyebrow: 'Bestsellers',
     bestTitle: 'Popular right now.',
     seeAll: 'See all products',
@@ -142,15 +129,6 @@ const copy = {
     dealTag: 'Angebot der Woche',
     dealText: (offer?: string) => `${offer}. Fragen Sie Ihren persönlichen Preis an.`,
     dealCta: 'Angebot anfragen',
-    stepsEyebrow: 'So funktioniert’s',
-    stepsTitle: 'In drei Schritten von der Anfrage zum Key.',
-    stepsText: 'Keine komplizierten Portale, keine wochenlangen Wartezeiten. Bei uns ist Softwarekauf einfach.',
-    askExpert: 'Experten fragen',
-    steps: [
-      { title: 'Software auswählen', text: 'Stöbern Sie im Shop und klicken Sie beim gewünschten Produkt auf „Anfragen“.' },
-      { title: 'Persönliches Angebot erhalten', text: 'Senden Sie uns eine kurze Anfrage und wir antworten mit Preis und allen Lizenzdetails.' },
-      { title: 'Key erhalten', text: 'Keys, Download-Links und eine Aktivierungsanleitung kommen per E-Mail.' },
-    ],
     bestEyebrow: 'Bestseller',
     bestTitle: 'Gerade besonders gefragt.',
     seeAll: 'Alle Produkte ansehen',
@@ -319,38 +297,6 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* STEPS */}
-      <section className="section section--tint">
-        <div className="container steps">
-          <Reveal className="steps__intro">
-            <span className="eyebrow">{c.stepsEyebrow}</span>
-            <h2>{c.stepsTitle}</h2>
-            <p>{c.stepsText}</p>
-            <Link to="/contact" className="btn btn--primary">
-              {c.askExpert}
-            </Link>
-          </Reveal>
-          <ol className="steps__list">
-            {c.steps.map(({ title, text }, i) => {
-              const Icon = stepIcons[i]
-              return (
-                <Reveal key={i} delay={i * 100}>
-                  <li className="step">
-                    <span className="step__num">0{i + 1}</span>
-                    <div>
-                      <h3>
-                        <Icon size={18} /> {title}
-                      </h3>
-                      <p>{text}</p>
-                    </div>
-                  </li>
-                </Reveal>
-              )
-            })}
-          </ol>
         </div>
       </section>
 
