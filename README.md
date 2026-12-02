@@ -17,15 +17,19 @@ npm run dev
 
    Local testing (optional): run `php -S localhost:8000 -t public` with `public/api/mail-config.php` in place, add `VITE_API_PROXY=http://localhost:8000` to `.env.local`, then `npm run dev`.
 
-2. **Build.**
+2. **Build the deploy package.**
 
    ```bash
-   npm run build
+   npm run deploy
    ```
 
-   This creates the `dist/` folder. It already contains `.htaccess`, `robots.txt`, `sitemap.xml` and `api/contact.php` from `public/`.
+   This builds the site into `dist/` and packs it into `deploy/susensoftware.zip` (including `.htaccess`, `robots.txt`, `sitemap.xml` and `api/`). The zip contains the SMTP password: do not share or commit it (`deploy/` is git-ignored).
 
-3. **Upload.** Upload the **contents** of `dist/` (not the folder itself) into the web root of susensoftware.de via FTP/SFTP or the host's file manager. Make sure hidden files are shown so `.htaccess` is uploaded too. Delete old files in `assets/` from previous releases if you want to keep the server tidy.
+3. **Upload to IONOS.** Either
+   - **Webspace Explorer** (IONOS panel → Hosting → Webspace): open the site's folder, upload `susensoftware.zip`, right-click → *Extract*, then delete the zip; or
+   - **SFTP** (credentials under Hosting → SFTP & SSH, host `access-xxxx.webspace-data.io`, port 22): extract the zip locally and upload its **contents** into the site's folder. Show hidden files so `.htaccess` is included.
+
+   Before uploading a new release you can delete the old `assets/` folder; the file names change with every build.
 
 4. **Hosting panel.** Point both `susensoftware.de` and `www.susensoftware.de` at this web root and enable the free SSL certificate (Let's Encrypt) for both. The `.htaccess` then redirects everything to `https://susensoftware.de`.
 
@@ -42,3 +46,17 @@ npm run dev
 - Open `https://susensoftware.de/contact` directly and reload: the page should load, not a 404.
 - Send a test inquiry and confirm it arrives in the admin inbox.
 - Add the site to Google Search Console and submit `https://susensoftware.de/sitemap.xml`.
+
+## Test deployment on Vercel
+
+Vercel does not run PHP, so there the form uses the Node function `api/contact.js` instead (`vercel.json` rewrites `/api/contact.php` to it). Set these under Vercel → Project → Settings → Environment Variables, then redeploy:
+
+| Name | Example |
+| --- | --- |
+| `SMTP_HOST` | `mail.example.com` |
+| `SMTP_PORT` | `465` |
+| `SMTP_ENCRYPTION` | `ssl` (or `tls` for STARTTLS on 587) |
+| `SMTP_USERNAME` | `sender@example.com` |
+| `SMTP_PASSWORD` | mailbox password |
+| `SMTP_FROM` | optional, defaults to `SMTP_USERNAME` |
+| `MAIL_TO` | comma-separated recipients, e.g. `info@susensoftware.de,someone@example.com` |

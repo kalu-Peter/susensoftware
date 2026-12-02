@@ -25,3 +25,6 @@ dist-ssr
 
 # SMTP credentials for the contact form (see server/mail-config.example.php)
 mail-config.php
+
+# Deploy package (contains the SMTP password)
+deploy

@@ -49,6 +49,10 @@ $config += [
     'to' => 'info@susensoftware.de',
 ];
 
+// 'to' may be one address, a comma-separated list or an array.
+$config['to'] = array_values(array_filter(array_map('trim',
+    is_array($config['to']) ? $config['to'] : explode(',', (string) $config['to']))));
+
 // ---------------------------------------------------------------- input
 $raw = file_get_contents('php://input', false, null, 0, 65536);
 $data = json_decode($raw ?: '', true);
@@ -136,7 +140,7 @@ $domain = substr(strrchr($config['from'], '@') ?: '@localhost', 1);
 $headers = [
     'Date: ' . date('r'),
     'From: ' . $encode($config['from_name']) . ' <' . $config['from'] . '>',
-    'To: <' . $config['to'] . '>',
+    'To: ' . implode(', ', array_map(fn($a) => "<$a>", $config['to'])),
     'Reply-To: ' . $encode($name) . ' <' . $email . '>',
     'Subject: ' . $encode($subject),
     'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . $domain . '>',
@@ -202,7 +206,9 @@ function smtp_send(array $c, string $mime): void
         $cmd(base64_encode($c['username']), 334);
         $cmd(base64_encode($c['password']), 235);
         $cmd('MAIL FROM:<' . $c['from'] . '>', 250);
-        $cmd('RCPT TO:<' . $c['to'] . '>', 250);
+        foreach ($c['to'] as $rcpt) {
+            $cmd('RCPT TO:<' . $rcpt . '>', 250);
+        }
         $cmd('DATA', 354);
         $cmd($mime . "\r\n.", 250);
         fwrite($sock, "QUIT\r\n");

@@ -17,5 +17,5 @@ return [
     'password' => 'YOUR-MAILBOX-PASSWORD',
     'from' => 'sender@example.com',        // must be the mailbox you log in with
     'from_name' => 'Susen Software website',
-    'to' => 'info@susensoftware.de',      // recipient of the inquiries
+    'to' => ['info@susensoftware.de'],    // recipients of the inquiries (one or more)
 ];

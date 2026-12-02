@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/contact.php", "destination": "/api/contact" },
+    { "source": "/((?!api/|assets/).*)", "destination": "/index.html" }
+  ]
+}
