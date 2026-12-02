@@ -174,22 +174,22 @@ export default function Contact() {
         <div className="container contact">
           <aside className="contact__info">
             <h3>{c.reach}</h3>
-            <a href="mailto:info@susensoftware.com" className="channel">
+            <a href="mailto:info@susensoftware.de" className="channel">
               <span>
                 <Mail size={20} />
               </span>
               <div>
                 <small>{c.email}</small>
-                <strong>info@susensoftware.com</strong>
+                <strong>info@susensoftware.de</strong>
               </div>
             </a>
-            <a href="tel:+000000000" className="channel">
+            <a href="tel:+4915759532345" className="channel">
               <span>
                 <Phone size={20} />
               </span>
               <div>
                 <small>{c.phone}</small>
-                <strong>+00 000 000 000</strong>
+                <strong>+49 157 595 323 45</strong>
               </div>
             </a>
             <a href="#" className="channel">
